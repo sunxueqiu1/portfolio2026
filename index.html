@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html data-page-node-id="R6BuVwdGoknXsJZrbj326q" lang="zh-CN"><head data-page-node-id="8wCvhrtzvQz8Tvwhfi5f26">
+<meta data-page-node-id="AuGp2sUmVxvWI6FRymHvC8" charset="UTF-8">
+<meta data-page-node-id="iqs17nGf0MMmmtPtr0dQdg" name="viewport" content="width=device-width, initial-scale=1.0">
+<meta data-page-node-id="pdCwZE3RMVbkAnzbWKmchR" name="description" content="孙学秋 · 视觉设计师个人作品集，涵盖品牌视觉、界面设计、插画创作与 3D 渲染。">
+<title data-page-node-id="NiXNCb7WsxXeP1ybSknR1R" data-pnid-children="0dSD2VcTbWFoAmcbGpK7M0">孙学秋 · 视觉设计师 | 个人作品集</title>
+<style data-page-node-id="35ON8fbThAGVbeKnx2KDJI" data-pnid-children="umjIWXBCvG8VuHyGIAmQBg">
+  :root{
+    --primary:#1a56db;
+    --primary-light:#3b82f6;
+    --primary-dark:#163ba8;
+    --accent:#f5511e;
+    --accent-2:#ff7a3d;
+    --ink:#0f172a;
+    --ink-soft:#334155;
+    --muted:#64748b;
+    --bg:#ffffff;
+    --bg-soft:#f5f8ff;
+    --border:#e5ecf7;
+    --radius-md:14px;
+    --radius-lg:22px;
+    --shadow-sm:0 4px 16px rgba(15,23,42,.06);
+    --shadow-md:0 12px 32px rgba(26,86,219,.12);
+    --shadow-lg:0 24px 60px rgba(15,23,42,.16);
+    --font:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+    --maxw:1180px;
+    --nav-h:72px;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{display:block;max-width:100%}
+  a{text-decoration:none;color:inherit}
+  button{font-family:inherit;cursor:pointer;border:none;background:none}
+  .container{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  section{scroll-margin-top:var(--nav-h)}
+
+  /* ---------- 滚动进度条 ---------- */
+  .progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--primary-light),var(--accent));z-index:1000;transition:width .1s linear}
+
+  /* ---------- 导航 ---------- */
+  .nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);display:flex;align-items:center;z-index:900;transition:background .3s,box-shadow .3s,backdrop-filter .3s}
+  .nav.scrolled{background:rgba(255,255,255,.85);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(15,23,42,.06);color:var(--ink)}
+  .nav:not(.scrolled){color:#fff}
+  .nav .container{display:flex;align-items:center;justify-content:space-between;width:100%}
+  .logo{display:flex;align-items:center;font-weight:800;font-size:19px;letter-spacing:.02em}
+  .logo .en{font-size:11px;font-weight:600;letter-spacing:.18em;opacity:.6;display:block;line-height:1;margin-top:3px}
+  .nav-links{display:flex;align-items:center;gap:34px;list-style:none}
+  .nav-links a{font-size:14px;font-weight:600;position:relative;padding:6px 0;opacity:.9;transition:opacity .2s}
+  .nav-links a:hover,.nav-links a.active{opacity:1}
+  .nav-links a.active::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;border-radius:2px;background:var(--accent)}
+  .nav-links a.nav-cta{display:inline-flex;align-items:center;justify-content:center;border:1.5px solid currentColor;padding:8px 22px;border-radius:999px;font-size:13px;line-height:1.2;font-weight:700;opacity:1;transition:all .25s}
+  .nav-links a.nav-cta:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+  .nav-links a.nav-cta.active::after{display:none}
+  .hamburger{display:none;width:42px;height:42px;border-radius:10px;align-items:center;justify-content:center;flex-direction:column;gap:5px;border:1px solid rgba(255,255,255,.4)}
+  .hamburger span{width:20px;height:2px;background:currentColor;border-radius:2px;transition:.3s}
+  .nav.scrolled .hamburger{border-color:var(--border)}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:center;padding-top:var(--nav-h);overflow:hidden;background:linear-gradient(125deg,#0c2f7a 0%,#1a56db 48%,#2f6fe8 100%);color:#fff}
+  .hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.16) 1.2px,transparent 1.2px);background-size:26px 26px;opacity:.5;mask-image:linear-gradient(120deg,#000,transparent 75%)}
+  .hero-glow{position:absolute;border-radius:50%;filter:blur(10px);pointer-events:none}
+  .hero-glow.g1{width:680px;height:680px;right:-120px;top:-140px;background:radial-gradient(circle,rgba(120,170,255,.55),transparent 68%)}
+  .hero-glow.g2{width:520px;height:520px;left:-160px;bottom:-180px;background:radial-gradient(circle,rgba(245,81,30,.28),transparent 68%)}
+  .hero .container{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,96px);align-items:center;padding-top:24px;padding-bottom:0;min-height:calc(100vh - var(--nav-h))}
+  .hero-text{order:2}
+  .hero-visual{order:1}
+  .hero-tag{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.14em;color:#cfe0ff;border:1px solid rgba(255,255,255,.3);padding:8px 18px;border-radius:999px;margin-bottom:26px}
+  .hero-tag .dot{width:8px;height:8px;border-radius:50%;background:var(--accent-2);box-shadow:0 0 0 4px rgba(255,122,61,.25)}
+  .hero h1{font-size:clamp(38px,5.4vw,66px);line-height:1.15;font-weight:850;letter-spacing:-.02em;margin-bottom:18px}
+  .hero h1 .hl{position:relative;color:#fff;white-space:nowrap}
+  .hero h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:14px;background:var(--accent);opacity:.75;z-index:-1;border-radius:3px;transform:rotate(-1.5deg)}
+  .hero .lead{font-size:clamp(17px,1.6vw,21px);font-weight:600;color:#e8f0ff;margin-bottom:14px}
+  .hero .desc{font-size:15px;line-height:1.9;color:#c9d9f5;max-width:540px;margin-bottom:32px}
+  .hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:999px;font-size:15px;font-weight:700;transition:all .25s var(--ease);}
+  .btn-white{background:#fff;color:var(--primary-dark);box-shadow:0 10px 26px rgba(0,0,0,.18)}
+  .btn-white:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(0,0,0,.24)}
+  .btn-ghost{color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+  .btn-ghost:hover{background:rgba(255,255,255,.14)}
+  .hero-stats{display:flex;gap:38px;margin-top:44px}
+  .stat .num{font-size:32px;font-weight:850;line-height:1;color:#fff}
+  .stat .num .plus{color:var(--accent-2)}
+  .stat .label{font-size:12px;letter-spacing:.08em;color:#bcd0f5;margin-top:6px}
+  .hero-visual{position:relative;display:flex;justify-content:center;align-items:flex-end;align-self:end;min-height:min(520px,calc(100vh - var(--nav-h) - 60px))}
+  .hero-ring{position:absolute;width:min(440px,86%);aspect-ratio:1;border:1.5px solid rgba(255,255,255,.25);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%)}
+  .hero-ring.r2{width:min(340px,66%);border-style:dashed;opacity:.5;animation:spin 40s linear infinite}
+  .hero-character{position:relative;z-index:3;height:min(780px,calc(100vh - var(--nav-h) - 60px));width:auto;max-width:100%;filter:drop-shadow(0 30px 40px rgba(0,0,0,.35))}
+  .floating{position:absolute;z-index:4;background:rgba(255,255,255,.96);color:var(--primary);font-size:11px;font-weight:700;padding:8px 14px;border-radius:999px;box-shadow:0 8px 22px rgba(0,0,0,.2);display:flex;align-items:center;gap:6px;white-space:nowrap;animation:floaty 5s ease-in-out infinite}
+  .floating i{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
+  /* 13个技能标签不规则环绕人物，--r 控制各自倾斜角，动画只做上下浮动 */
+  .floating.t1{top:6%;left:4%;--r:-6deg;animation-delay:.2s}
+  .floating.t2{top:2%;left:36%;--r:3deg;animation-delay:.9s}
+  .floating.t3{top:8%;right:3%;--r:-4deg;animation-delay:1.5s}
+  .floating.t4{top:25%;right:-3%;--r:5deg;animation-delay:.6s}
+  .floating.t5{top:43%;right:-5%;--r:-3deg;animation-delay:1.8s}
+  .floating.t6{top:60%;right:-1%;--r:4deg;animation-delay:.3s}
+  .floating.t7{bottom:19%;right:3%;--r:-5deg;animation-delay:1.2s}
+  .floating.t8{bottom:6%;right:16%;--r:3deg;animation-delay:.7s}
+  .floating.t9{bottom:2%;left:38%;--r:-4deg;animation-delay:1.6s}
+  .floating.t10{bottom:10%;left:5%;--r:5deg;animation-delay:.4s}
+  .floating.t11{top:64%;left:-3%;--r:-3deg;animation-delay:1.3s}
+  .floating.t12{top:45%;left:-5%;--r:4deg;animation-delay:.8s}
+  .floating.t13{top:27%;left:0%;--r:-6deg;animation-delay:1.7s}
+  @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+  @keyframes floaty{0%,100%{transform:translateY(0) rotate(var(--r,0deg)) scaleX(var(--sx,1))}50%{transform:translateY(-10px) rotate(var(--r,0deg)) scaleX(var(--sx,1))}}
+
+  /* ---------- 通用区块标题 ---------- */
+  .section{padding:100px 0}
+  .sec-head{text-align:center;margin-bottom:56px}
+  .sec-en{font-size:13px;font-weight:800;letter-spacing:.24em;color:var(--primary-light);text-transform:uppercase}
+  .sec-title{font-size:clamp(28px,3.4vw,42px);font-weight:850;letter-spacing:-.01em;margin:8px 0 14px}
+  .sec-title .accent{color:var(--accent)}
+  .sec-sub{color:var(--muted);font-size:15px;max-width:620px;margin:0 auto}
+  .divider{width:56px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--primary),var(--accent));margin:18px auto 0}
+
+  /* ---------- 关于我 ---------- */
+  .about{background:var(--bg)}
+  .about,.works,.life{padding-top:48px} /* 统一模块标题距上一模块的间距为48px */
+  .about,.works{padding-bottom:0} /* 避免上一模块底部内边距与下一模块顶部叠加 */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch;margin-top:8px}
+  /* 左右两张同风格面板，视觉对称 */
+  .about-card{background:var(--bg-soft);border:1px solid var(--border);border-radius:var(--radius-lg);padding:34px;box-shadow:var(--shadow-sm)}
+  .about-card>h3,.skill-panel h3{font-size:16px;font-weight:800;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+  .about-card>h3::before,.skill-panel h3::before{content:"";width:4px;height:18px;border-radius:4px;background:var(--accent)}
+  .about-intro{color:var(--ink-soft);font-size:15.5px;line-height:1.95;margin-bottom:22px}
+  .about-intro .hl{color:var(--accent);font-weight:800}
+  .abilities{display:flex;flex-direction:column;gap:14px}
+  .ability{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--border);border-radius:var(--radius-md);padding:16px 18px;box-shadow:var(--shadow-sm);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+  .ability:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+  .ability .check{flex:0 0 26px;width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--primary-light),var(--primary));color:#fff;display:grid;place-items:center;font-size:14px;font-weight:800;margin-top:2px;box-shadow:0 6px 14px rgba(26,86,219,.28)}
+  .ability p{font-size:14.5px;color:var(--muted);line-height:1.8;margin:0}
+  .ability p b{color:var(--ink)}
+  .skill-panel{background:var(--bg-soft);border:1px solid var(--border);border-radius:var(--radius-lg);padding:34px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column}
+  /* 常用软件：图标在面板内整体居中、等距分布，末行与左侧能力文本底部对齐 */
+  .soft-scatter{flex:1;display:grid;grid-template-columns:repeat(3,1fr);align-content:space-between;justify-items:center;align-items:center;width:100%;margin:12px 0 0}
+  .soft-logo{width:88px;height:88px;display:block;object-fit:contain;filter:drop-shadow(0 5px 10px rgba(16,35,80,.16));transition:transform .3s var(--ease),filter .3s;cursor:default}
+  .soft-logo:hover{transform:translateY(-5px) scale(1.06);filter:drop-shadow(0 10px 16px rgba(16,35,80,.26))}
+  /* Ps/Ai/Pr/Ae/Id 统一大小；figma/blender/CorelDRAW 外包白色圆角底、图标居中 */
+  .s-ps,.s-ai,.s-pr,.s-ae,.s-id{width:96px;height:96px}
+  .soft-tile{width:96px;height:96px;background:#fff;border-radius:22px;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 10px rgba(16,35,80,.16);transition:transform .3s var(--ease),box-shadow .3s var(--ease);cursor:default}
+  .soft-tile:hover{transform:translateY(-5px) scale(1.06);box-shadow:0 10px 16px rgba(16,35,80,.26)}
+  .soft-tile img{display:block;object-fit:contain;filter:none}
+  /* 「更多」占位：与软件图标同规格的白底圆角块 + 三个点 */
+  .t-more{cursor:default}
+  .more-dots{display:flex;gap:9px}
+  .more-dots i{width:11px;height:11px;border-radius:50%;background:var(--accent);opacity:.9}
+  .t-fg img{width:54px;height:54px}
+  .t-bl img{width:84px;height:25px}
+  .t-cd img{width:86px;height:16px}
+
+  /* ---------- 作品集：4 大分类封面，点击进入依次浏览 ---------- */
+  .works{background:linear-gradient(180deg,#fff 0%,var(--bg-soft) 100%)}
+  .category-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:8px}
+  .category-cover{position:relative;display:block;width:100%;aspect-ratio:1600/1112;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-lg);cursor:pointer;transition:transform .4s var(--ease),box-shadow .4s var(--ease);text-align:left}
+  .category-cover:hover{transform:translateY(-6px);box-shadow:0 26px 60px rgba(10,28,72,.24)}
+  .category-cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s var(--ease)}
+  .category-cover:hover img{transform:scale(1.05)}
+  .category-cover::after{content:"";position:absolute;inset:0;background:rgba(51,51,51,.8)}
+  .category-head{position:absolute;left:30px;top:28px;z-index:2}
+  .category-tag{color:#fff;font-size:12px;font-weight:800;letter-spacing:.18em;background:rgba(255,122,61,.94);padding:7px 16px;border-radius:999px}
+  .category-body{position:absolute;left:30px;right:30px;bottom:28px;z-index:2;color:#fff}
+  .category-body h3{font-size:clamp(22px,2.4vw,32px);font-weight:800;letter-spacing:.04em;text-shadow:0 3px 16px rgba(0,0,0,.5)}
+  .category-body .category-en{display:block;font-size:12px;font-weight:700;letter-spacing:.22em;color:#ffd9c9;margin-top:7px}
+  .category-body .category-count{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:13px;font-weight:700;background:rgba(255,255,255,.18);backdrop-filter:blur(6px);padding:7px 14px;border-radius:999px}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+  /* ---------- 随手拍 ---------- */
+  .life{background:#fff}
+
+  /* ---------- 手作时光（随手拍板块内小节） ---------- */
+  .craft-block{margin-top:44px;padding-top:34px;border-top:1px dashed var(--border)}
+  .craft-head{text-align:center;margin-bottom:30px}
+  /* 手作照片走马灯：无缝循环滚动；悬停中部暂停，左缘倒播，右缘加速（JS 控制） */
+  .craft-marquee{overflow:hidden;margin-top:6px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+  .cm-track{display:flex;gap:18px;width:max-content;animation:cmScroll 114s linear infinite}
+  .cm-track img{height:215px;width:auto;border-radius:var(--radius-md);box-shadow:var(--shadow-sm);flex:none}
+  @keyframes cmScroll{to{transform:translateX(calc(-50% - 9px))}}
+  .life-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  /* 城市与风景：灯箱内满屏瀑布流展示模式（替代逐张单图模式） */
+  .lb-masonry{display:none;columns:4;column-gap:16px;width:100%}
+  .lb-masonry.on{display:block}
+  .lb-masonry img{width:100%;height:auto;margin:0 0 16px;break-inside:avoid;-webkit-column-break-inside:avoid;display:block;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.4);cursor:zoom-in;transition:transform .3s var(--ease)}
+  .lb-masonry img:hover{transform:translateY(-3px)}
+  .life-item{position:relative;border-radius:var(--radius-md);overflow:hidden;height:430px;box-shadow:var(--shadow-sm);cursor:pointer;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+  .life-item:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+  .life-item img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .6s var(--ease)}
+  .life-item:hover img{transform:scale(1.05)}
+  .life-item::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(8,20,56,.8))}
+  .life-cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:20px;color:#fff}
+  .life-cap h3{font-size:18px;font-weight:800}
+  .life-cap span{font-size:12px;color:#c9d9f5}
+  .life-cap span b{color:#fff}
+
+  /* ---------- 结尾 / 联系 ---------- */
+  .contact{position:relative;overflow:hidden;background:linear-gradient(120deg,#0c2f7a,#1a56db 55%,#2f6fe8);color:#fff;padding:0}
+  .contact::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.14) 1.2px,transparent 1.2px);background-size:24px 24px;opacity:.45}
+  .contact .container{position:relative;z-index:2;display:grid;grid-template-columns:1fr .8fr;gap:40px;align-items:center;min-height:540px;padding-top:60px;padding-bottom:60px}
+  .contact-kicker{font-size:13px;font-weight:800;letter-spacing:.22em;color:#bcd0f5;margin-bottom:14px}
+  .contact h2{font-size:clamp(40px,6vw,76px);font-weight:850;line-height:1.1;letter-spacing:-.02em;margin-bottom:18px}
+  .contact h2 span{color:var(--accent-2)}
+  .contact .lead{font-size:18px;font-weight:600;color:#e8f0ff;margin-bottom:12px}
+  .contact p{color:#c9d9f5;font-size:15px;line-height:1.9;max-width:480px;margin-bottom:28px}
+  .contact-mail{display:inline-flex;align-items:center;gap:12px;background:#fff;color:var(--primary-dark);padding:15px 26px;border-radius:999px;font-weight:700;font-size:15px;box-shadow:0 12px 28px rgba(0,0,0,.2);transition:transform .25s}
+  .contact-mail:hover{transform:translateY(-3px)}
+  /* 邮箱图标：放大并与地址在按钮内垂直居中 */
+  .contact-mail-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 28px;width:28px;height:28px;color:#f59e0b;font-size:26px;line-height:1}
+  .contact-visual{position:relative;display:flex;justify-content:center;align-items:center;min-height:420px}
+  .contact-ring{position:absolute;width:360px;height:360px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.3);animation:ringDrift 7s ease-in-out infinite}
+  @keyframes ringDrift{0%,100%{transform:translate(0,0)}50%{transform:translate(16px,-16px)}} /* 虚线圈朝右上缓慢漂移 */
+  .contact-img{position:relative;z-index:2;width:min(100%,380px);filter:drop-shadow(0 24px 34px rgba(0,0,0,.3));animation:floaty 7s ease-in-out infinite;--sx:-1} /* 卡通形象左右翻转 */
+
+  /* ---------- 页脚 ---------- */
+  .footer{background:#0a1633;color:#9fb2d8;padding:26px 0;font-size:13px}
+  .footer .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 16px}
+  .footer .container > span{line-height:1.8}
+  .footer-license{order:3;flex-basis:100%;font-size:12px;line-height:1.8;color:#7e92bd}
+
+  /* ---------- 素材保护：图片/视频禁选中、禁拖拽、禁长按呼出保存 ---------- */
+  img,video{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-moz-user-select:none;-webkit-touch-callout:none}
+  .footer b{color:#fff}
+  .to-top{display:inline-flex;align-items:center;gap:6px;color:#cfe0ff;font-weight:600}
+  .to-top:hover{color:#fff}
+
+  /* ---------- 灯箱（图片自适应全屏 · 可滚动查看完整长图） ---------- */
+  .lightbox{position:fixed;inset:0;z-index:1001;background:rgba(6,14,38,.98);display:none;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;opacity:0;transition:opacity .25s}
+  .lightbox.show{display:block;opacity:1}
+  /* 右上角紫橙弥散光斑（参考 PDF 章节页） */
+  .lb-glow{position:fixed;top:-120px;right:-80px;width:720px;height:580px;pointer-events:none;z-index:-1;filter:blur(70px);opacity:.6;background:
+    radial-gradient(circle at 62% 30%, rgba(245,81,30,.75) 0%, rgba(245,81,30,0) 58%),
+    radial-gradient(circle at 34% 62%, rgba(140,60,200,.8) 0%, rgba(140,60,200,0) 60%),
+    radial-gradient(circle at 78% 66%, rgba(255,122,61,.45) 0%, rgba(255,122,61,0) 55%)}
+  .lb-nav{position:fixed;top:50%;transform:translateY(-50%);z-index:20;width:52px;height:52px;border-radius:50%;background:rgba(51,51,51,.5);color:#fff;display:grid;place-items:center;padding:0;transition:.2s}
+  .lb-ic{display:block;width:22px;height:22px}
+  .lb-nav:hover{background:var(--primary)}
+  .lb-prev{left:20px}.lb-next{right:20px}
+  .lb-figure{width:100%;max-width:100%;margin:0 auto;padding:0 0 40px;display:flex;flex-direction:column;align-items:center;gap:16px;animation:fadeUp .3s var(--ease)}
+  .lb-figure:has(> img){width:100%;max-width:100%}
+  /* 灯箱图片/视频：随手拍按高720等比；作品集单图固定宽1360、高度等比 */
+  .lb-figure > img{height:min(720px,calc(100vh - 190px));width:auto;max-width:100%;display:block;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  .lb-figure > img:not([src^="assets/life/"]){height:auto;width:1360px;max-width:none;flex-shrink:0}
+  /* 灯箱视频：仅预览，禁下载/PiP/右键 */
+  .lb-figure video{height:min(720px,calc(100vh - 190px));width:auto;max-width:100%;display:none;box-shadow:0 20px 60px rgba(0,0,0,.5);background:#000;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+  /* 灯箱图片点击缩放（长图等单击放大查看：放大真实布局尺寸，灯箱可四向滚动到任意位置） */
+  .lb-figure > img{cursor:zoom-in;transition:width .25s var(--ease)}
+  .lb-figure > img.zoomed{cursor:zoom-out}
+  /* 长图自适应：高宽比 >2 的作品取消固定高度，按原始比例完整展示（可滚动查看） */
+  .lb-figure > img.lb-tall{height:auto;width:1360px;max-width:none}
+  /* 视频播放页：电脑端在视口内水平/垂直居中，顶部保留自然间距 */
+  .lb-figure.lb-video-mode{min-height:100vh;justify-content:center;padding:0;position:relative}
+  .lb-figure.lb-video-mode .lb-cap{position:absolute;left:50%;transform:translateX(-50%);bottom:24px;margin:0}
+  /* 随手拍单张：电脑端在视口内水平/垂直居中；瀑布流保持顶部 0 */
+  .lb-figure.lb-center-mode{min-height:100vh;justify-content:center;padding:0}
+  /* 视频制作播放页标题与描述 */
+  .lb-cap{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;max-width:min(720px,92vw);padding:0 16px}
+  .lb-cap[hidden]{display:none}
+  .lb-cap b{font-size:15px;color:#e8ecf5;font-weight:600;letter-spacing:.05em}
+  .lb-cap span{font-size:12.5px;color:#8fa6d4;letter-spacing:.08em}
+  .lightbox.lb-zooming{overflow-x:auto}
+  /* 缩放工具条（右下角横向胶囊：全览 / 缩小 / 百分比 / 放大） */
+  .lb-zoombar{position:fixed;right:22px;bottom:60px;z-index:20;display:flex;flex-direction:row;align-items:center;gap:2px;background:rgba(24,26,32,.94);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:5px 6px;backdrop-filter:blur(6px);box-shadow:0 6px 22px rgba(0,0,0,.35)}
+  .lb-back{position:fixed;left:22px;top:20px;z-index:20;display:none;align-items:center;gap:7px;border:0;background:rgba(51,51,51,.5);color:#fff;font-size:14px;font-weight:600;padding:9px 16px 9px 12px;border-radius:999px;cursor:pointer;backdrop-filter:blur(6px);transition:.2s}
+  .lb-back:hover{background:var(--primary)}
+  .lb-zoombar button{width:40px;height:40px;border-radius:50%;border:0;background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer;transition:.2s;padding:0}
+  .lb-zoombar button:hover{background:rgba(255,255,255,.18)}
+  .lb-pct{min-width:56px;text-align:center;color:#fff;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.02em;user-select:none}
+  /* 计数固定悬浮于屏幕左下，不随滚动移动 */
+  .lb-count{position:fixed;left:22px;bottom:18px;z-index:20;font-size:13px;color:#8fa6d4;letter-spacing:.12em}
+  .lb-disclaimer{position:fixed;right:22px;bottom:18px;z-index:20;font-size:11px;color:#8fa6d4;letter-spacing:.04em;opacity:.85}
+  body.lb-open{overflow:hidden}
+
+  /* ---------- 滚动显现 ---------- */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  :root{--ease:cubic-bezier(.22,1,.36,1)}
+
+  /* ---------- 响应式 ---------- */
+  @media(max-width:980px){
+    .lb-masonry{columns:3;column-gap:12px}
+    .nav-links{gap:20px}
+    .nav-links a:not(.nav-cta){display:none}
+    .hero .container{grid-template-columns:1fr;text-align:center;gap:20px}
+    .hero-tag,.hero .desc{margin-left:auto;margin-right:auto}
+    .hero-btns,.hero-stats{justify-content:center}
+    .hero-visual{min-height:420px;order:2}
+    .hero-text{order:1}
+    .hero-character{width:min(100%,340px);height:auto}
+    .floating{font-size:10px;padding:6px 11px}
+    .floating.t5,.floating.t8,.floating.t11,.floating.t12{display:none}
+    .about-grid{grid-template-columns:1fr;gap:24px}
+    .about-card,.skill-panel{padding:24px}
+    .life-grid{grid-template-columns:repeat(2,1fr)}
+    .cm-track img{height:150px}
+    .contact .container{grid-template-columns:1fr;text-align:center}
+    .contact .lead,.contact p{margin-left:auto;margin-right:auto}
+    .contact-visual{order:-1;min-height:340px}
+  }
+  @media(max-width:640px){
+    .section{padding:72px 0}
+    .about,.works,.life{padding-top:48px}
+    .about,.works{padding-bottom:0}
+    .hamburger{display:flex}
+    .nav-links{position:absolute;top:var(--nav-h);left:0;right:0;background:rgba(10,22,51,.97);backdrop-filter:blur(14px);flex-direction:column;align-items:stretch;gap:0;padding:10px 24px 22px;transform:translateY(-140%);opacity:0;pointer-events:none;transition:.3s}
+    .nav-links.open{transform:none;opacity:1;pointer-events:auto}
+    .nav-links a:not(.nav-cta){display:block;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+    .nav-links .nav-cta{margin-top:16px;align-self:center}
+    .hero-stats{gap:24px}
+    .stat .num{font-size:26px}
+    .category-grid,.life-grid{grid-template-columns:1fr}
+    /* 手机端：走马灯改为满屏双列瀑布流（按原始比例展示） */
+    .craft-marquee{overflow:visible;margin:6px calc(50% - 50vw) 0;-webkit-mask-image:none;mask-image:none}
+    .cm-track{display:block;columns:2;column-gap:12px;animation:none;width:auto}
+    .cm-track img[aria-hidden="true"]{display:none}
+    .cm-track img{height:auto;width:100%;flex:none;margin:0 0 12px;break-inside:avoid;-webkit-column-break-inside:avoid;border-radius:10px}
+    .category-body h3{font-size:26px}
+    .life-item{height:360px}
+    .soft-scatter{gap:12px;max-width:100%}
+    .soft-logo{width:72px;height:72px}
+    .s-ps,.s-ai,.s-pr,.s-ae,.s-id{width:78px;height:78px}
+    .soft-tile{width:78px;height:78px;border-radius:18px}
+    .t-fg img{width:44px;height:44px}
+    .t-bl img{width:66px;height:20px}
+    .t-cd img{width:68px;height:13px}
+    .lb-nav{width:40px;height:40px}
+    .lb-ic{width:17px;height:17px}
+    .lb-prev{left:8px}.lb-next{right:8px}
+    .lb-figure{padding:0 0 32px}
+    .lb-figure.lb-video-mode{min-height:0;justify-content:flex-start;padding:0 0 32px;position:static}
+    .lb-figure.lb-video-mode .lb-cap{position:static;transform:none;bottom:auto}
+    .lb-figure.lb-center-mode{min-height:0;justify-content:flex-start;padding:0 0 32px}
+    /* 移动端：随手拍与作品集单图均响应式铺满屏宽等比显示 */
+    #lbImg{height:auto;width:100%;max-width:100%}
+    .lb-figure video{height:auto;width:100%;max-width:100%}
+    .lb-masonry{columns:2;column-gap:10px}
+    .lb-masonry img{margin:0 0 10px}
+    .lb-zoombar{right:16px;bottom:56px}
+    .hero-visual{min-height:380px}
+    .hero-character{width:min(100%,280px);height:auto}
+    .floating{font-size:9px;padding:5px 9px}
+    .floating.t2,.floating.t3,.floating.t7,.floating.t9,.floating.t13{display:none}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body data-page-node-id="6GzwDYiwdZA4YEjk98vj7H">
+
+<!-- 滚动进度 -->
+<div data-page-node-id="GGs92MZDvHhQVLHa9c7dI1" class="progress" id="progress"></div>
+
+<!-- 导航 -->
+<nav data-page-node-id="Cyktfa4PqMKwnSTOzKAD3P" class="nav" id="nav">
+  <div data-page-node-id="pTPewVtqg6CbUhw1fKvUQB" class="container">
+    <a data-page-node-id="u7jMC6CMN4S1WkDtBeHUBO" href="#home" class="logo" aria-label="返回首页">
+      <span data-page-node-id="26aKJg8zuGyLIIv9myFN28">孙学秋作品集<span data-page-node-id="GqOss8DNMhyNrDZSYqusna" class="en">PORTFOLIO</span></span>
+    </a>
+    <ul data-page-node-id="QRuKBifSxbBzuvYVOSzWgq" class="nav-links" id="navLinks">
+      <li data-page-node-id="uIL9TDUmJmEdzHZciMgJti"><a data-page-node-id="pasMNSOTR6NYHfWW3SnDt2" href="#home">首页</a></li>
+      <li data-page-node-id="4VfgAKYqXLpJ9DB9Kw8kwq"><a data-page-node-id="Hk9TQjRJKgfy5xFxJWY7Po" href="#about">关于我</a></li>
+      <li data-page-node-id="bjBkRPz6quYpiP8ZbQBUf1"><a data-page-node-id="lnApGPEFAkVkCNijmx19D1" href="#works">作品集</a></li>
+      <li data-page-node-id="fkt5oD30s5BGndHzjHDR9O"><a data-page-node-id="MfW0t3ML66Edhe77PU2Ccx" href="#life">随手拍</a></li>
+      <li data-page-node-id="2DYixECs1Itt1jwGcy8oyD"><a data-page-node-id="CL7BKogkQKudOR4HueWDBD" href="#contact" class="nav-cta">联系我</a></li>
+    </ul>
+    <button data-page-node-id="mv9P8fYZUwxngU8pi7zLBV" class="hamburger" id="hamburger" aria-label="打开菜单" aria-expanded="false">
+      <span data-page-node-id="kq1ZF5swPbQUjkxIe3MjDl"></span><span data-page-node-id="jC5FF3ML86gdByIEaSAx8D"></span><span data-page-node-id="nxAuWwDybUxkLcTKtsJmJJ"></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Hero -->
+<header data-page-node-id="SMcUgFEAPHBWWVcdn4qW3b" class="hero" id="home">
+  <div data-page-node-id="5uHyvbv4sYIS3KVgI7CcAF" class="hero-glow g1"></div>
+  <div data-page-node-id="0rCR6o6BaznZ46cMpSCIqK" class="hero-glow g2"></div>
+  <div data-page-node-id="IMG78kwbhvZQ5eR2FeB6ne" class="container">
+    <div data-page-node-id="gpR3Pi9cijMzABr8O9Nf0F" class="hero-text">
+      <span data-page-node-id="sDEGFhCgnlUHaaOkH2JOz1" class="hero-tag"><span data-page-node-id="L0zX1Y32rkNf2Fmu7p61kY" class="dot"></span>VISUAL DESIGNER · 视觉设计师</span>
+      <h1 data-page-node-id="wvJFfFq5b7EQCJwRAGqzU2">你好，<br data-page-node-id="k5iqKAyikuh3cG4DDth1u4">我是<span data-page-node-id="jyQ2l1bcUSN2jNonoa8dED" class="hl">孙学秋</span></h1>
+      <p data-page-node-id="Zla9g9AXNV0Z8nMlSdLBS2" class="desc" style="white-space:pre-wrap">美术设计相关专业，具备优秀的审美洞察力及较强的学习能力，善于快速掌握新知识并灵活应用于工作当中。</p>
+      <div data-page-node-id="aBAGRf8IFEZj9ttuLbMsoK" class="hero-btns">
+        <a data-page-node-id="rwXFoeP9DjE7df8DTS7W3r" href="#works" class="btn btn-white">浏览作品 <span data-page-node-id="ZYlxACryElRYh4p54RO27l">→</span></a>
+        <a data-page-node-id="1tXCHdyrRaWgES6hl9CRx0" href="#about" class="btn btn-ghost">了解我 <span data-page-node-id="N1HvXoulmB0z6tglN48Qpt">↓</span></a>
+      </div>
+      <div data-page-node-id="V4L16sKR3pjuGVAhpEHHNI" class="hero-stats">
+        <div data-page-node-id="WMSsLUsqkBtcMXNIx1OLRs" class="stat"><div data-page-node-id="zqLS0HUCBvDGNRMdL00u4f" class="num"><span data-page-node-id="81IQOjRlFde5Gjsl5TYcPh" class="count" data-to="10">0</span><span data-page-node-id="AWwtipec88nsn6pWqGgrf1" class="plus">+</span></div><div data-page-node-id="xs1dDDf5IkdAAu1WlkH3eK" class="label">年设计经验</div></div>
+        <div data-page-node-id="huQMDoIlqETJNAtYk8wtme" class="stat"><div data-page-node-id="ln5tH9KPF74MewCJRsK2bX" class="num"><span data-page-node-id="gLv2wY55EZ1b6LkBjKZGcL" class="count" data-to="6">0</span></div><div data-page-node-id="1sxqkvGEjrktoKLUe9spmH" class="label">大作品领域</div></div>
+        <div data-page-node-id="PvXanGXjNyG1y9nXUlFV2n" class="stat"><div data-page-node-id="XMG7Zb565a5jBP2vUZxHjT" class="num"><span data-page-node-id="Rl9YeLDuN3OA5Kc0lGg3SR" class="count" data-to="13">0</span><span data-page-node-id="o8jDSkoKcy7Lbra60V8bO1" class="plus">+</span></div><div data-page-node-id="sLcDEpph53erPcunOReMXD" class="label">代表项目</div></div>
+      </div>
+    </div>
+    <div data-page-node-id="GLDtcNH25gsOlsbNsjFmBh" class="hero-visual">
+      <div data-page-node-id="Rh6q9ASQxsu3B2tVhrFsfH" class="hero-ring"></div>
+      <div data-page-node-id="sMIwHHvEHc5AeHorrk80y5" class="hero-ring r2"></div>
+      <img data-page-node-id="heroCharRestore" class="hero-character" src="assets/hero-character.webp" alt="孙学秋的卡通形象，戴眼镜、双手交叉的女孩">
+      <span class="floating t1"><i></i>品牌视觉</span>
+      <span class="floating t2"><i></i>手绘</span>
+      <span class="floating t3"><i></i>PPT美化</span>
+      <span class="floating t4"><i></i>物料宣发</span>
+      <span class="floating t5"><i></i>新媒体视觉</span>
+      <span class="floating t6"><i></i>IP衍生</span>
+      <span class="floating t7"><i></i>公众号</span>
+      <span class="floating t8"><i></i>3D</span>
+      <span class="floating t9"><i></i>包装</span>
+      <span class="floating t10"><i></i>VI体系</span>
+      <span class="floating t11"><i></i>AIGC</span>
+      <span class="floating t12"><i></i>视频后期</span>
+      <span class="floating t13"><i></i>UI</span>
+    </div>
+  </div>
+</header>
+
+<!-- 关于我 -->
+<section data-page-node-id="c9xvOzV9cPHs8gPheHpvCA" class="section about" id="about">
+  <div data-page-node-id="4QFOSLofEVHUF0FgBTdSHo" class="container">
+    <div data-page-node-id="BFDS2LHIS5ddiDbMR2NbKg" class="sec-head reveal">
+      <div class="sec-en">About Me</div>
+      <h2 class="sec-title">关于<span class="accent">我</span></h2>
+      <div class="divider"></div>
+    </div>
+    <div data-page-node-id="lTqR7GhLIzhe5u92XuBZJu" class="about-grid">
+      <div data-page-node-id="0GDn6TwBUPcDT8qs0rsQ6K" class="about-card reveal">
+        <h3>能力概述</h3>
+        <p data-page-node-id="2C1RegFIOF8DFYCVaALSyD" class="about-intro">累积 <b class="hl">12 年</b>多元视觉设计经验，覆盖品牌视觉、界面设计、插画创作、视频后期与三维渲染等多个领域。</p>
+        <div data-page-node-id="yqEt3VNqPYlk6i32H2muT9" class="abilities">
+          <div data-page-node-id="kQt65SEBwlZYnLQHjKtWCC" class="ability"><span data-page-node-id="rDqRIYfAAkO6lc5MNCqWHp" class="check">✓</span><p data-page-node-id="ZJMV7upscsQ8ClQOFDZApg"><b data-page-node-id="fbW5ZRk9CTiKYt7BD8H6dc">精通</b> Photoshop、Illustrator、CorelDRAW 等专业图像处理软件，能高效完成品牌视觉、包装、宣发物料等各类设计任务，保障设计出品效率与质量。</p></div>
+          <div data-page-node-id="bStNO9BcwbqJE06BNNFEQc" class="ability"><span data-page-node-id="V7mDTCwxqYZjosMomqPhY6" class="check">✓</span><p data-page-node-id="zHZgrTSFLwkaAsltYppvUf"><b data-page-node-id="nb6izQbJ4xWDyGoLLOFyfE">熟练掌握</b> Premiere、After Effects 等非线性视频编辑工具，具备从脚本构思、素材拍摄、视频剪辑到特效制作的全流程专业能力。</p></div>
+          <div data-page-node-id="IxG7MlLxperMXCgB8qtLuQ" class="ability"><span data-page-node-id="7D1dwkj7LwSUdEjEsLfQJD" class="check">✓</span><p data-page-node-id="onYzCwaR1EWtPTvPBbyU0u"><b data-page-node-id="VpL8Rrwoalsovt2A3nV9Mv">具备 Blender 实操能力</b>，可独立完成从建模、渲染到效果图输出的完整流程。</p></div>
+        </div>
+      </div>
+      <div data-page-node-id="MlYxvJk5Tg3NAbaJQ4LFqd" class="skill-panel reveal">
+        <h3 data-page-node-id="Ihz4Kn3mzcNLqjOM8AR4Xt">常用软件</h3>
+        <div data-page-node-id="vT6rNlJwGGF6VSU0mZWBe8" class="soft-scatter">
+          <img class="soft-logo s-ps"  src="assets/icons/ps.svg"    alt="Photoshop"  title="Photoshop">
+          <img class="soft-logo s-ai"  src="assets/icons/ai.svg"    alt="Illustrator" title="Illustrator">
+          <img class="soft-logo s-ae"  src="assets/icons/ae.svg"    alt="After Effects" title="After Effects">
+          <img class="soft-logo s-id"  src="assets/icons/id.svg"    alt="InDesign" title="InDesign">
+          <img class="soft-logo s-pr"  src="assets/icons/pr.svg"    alt="Premiere" title="Premiere">
+                    <span class="soft-tile t-bl"><img class="soft-logo" src="assets/icons/full-bl.svg" alt="Blender" title="Blender"></span>
+          <span class="soft-tile t-cd"><img class="soft-logo" src="assets/icons/cd-word.png" alt="CorelDRAW" title="CorelDRAW"></span>
+          <span class="soft-tile t-fg"><img class="soft-logo" src="assets/icons/figma.svg" alt="Figma" title="Figma"></span>
+          <span class="soft-tile t-more" title="更多技能"><span class="more-dots"><i></i><i></i><i></i></span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 作品集 -->
+<section data-page-node-id="pY2yIjrjb7wzzkI1Ms4YlV" class="section works" id="works">
+  <div data-page-node-id="kh6KJKBvmd9UenFIBoC7QP" class="container">
+    <div data-page-node-id="lTqR7GhLIzhe5u92XuBZJu" class="sec-head reveal">
+      <div data-page-node-id="5Bqaw2DnQsiJS0CAGB1JYU" class="sec-en">Selected Works</div>
+      <h2 data-page-node-id="y8IUADdM8fKS3squQO7ewg" class="sec-title">精选<span data-page-node-id="YIWVmGKr1KDDeePhyBHt8n" class="accent">作品</span></h2>
+      <p data-page-node-id="aUXulfueb93GVhsUvlHf0d" class="sec-sub">六大创作领域，每一次设计都是对细节与美感的执着追求。</p>
+      <div data-page-node-id="9CpkfOFfrXTNx1r7SqrxnV" class="divider"></div>
+    </div>
+
+    <!-- 4 大分类封面：点击后依次展示该分类作品 -->
+    <div data-page-node-id="hJI05uRnMjdNpooyD6YY2b" class="category-grid reveal">
+      <button data-page-node-id="n7DsB0Ke8CxcfNfR0gCiLJ" class="category-cover" data-category="graphic" aria-label="进入 平面设计 分类，依次浏览 5 件作品">
+        <img src="assets/chapter-01.jpg" alt="Part.01 平面设计 分类封面">
+        <span class="category-head"><span class="category-tag">PART 01</span></span>
+        <span class="category-body"><h3>平面设计</h3><span class="category-en">GRAPHIC DESIGN</span><span class="category-count">点击浏览 →</span></span>
+      </button>
+      <button data-page-node-id="uPkfKk5EH48sL6JBSYENw0" class="category-cover" data-category="ui" aria-label="进入 界面设计 分类，依次浏览 3 件作品">
+        <img src="assets/chapter-02.jpg" alt="Part.02 界面设计 分类封面">
+        <span class="category-head"><span class="category-tag">PART 02</span></span>
+        <span class="category-body"><h3>界面设计</h3><span class="category-en">INTERFACE DESIGN</span><span class="category-count">点击浏览 →</span></span>
+      </button>
+      <button data-page-node-id="kFG6CCEWXR2nurdHRxANyM" class="category-cover" data-category="illust" aria-label="进入 插画设计 分类，依次浏览 2 件作品">
+        <img src="assets/chapter-03.jpg" alt="Part.03 插画设计 分类封面">
+        <span class="category-head"><span class="category-tag">PART 03</span></span>
+        <span class="category-body"><h3>插画设计</h3><span class="category-en">ILLUSTRATION DESIGN</span><span class="category-count">点击浏览 →</span></span>
+      </button>
+      <button data-page-node-id="67BJHgj8dEl2ACDIINuIDD" class="category-cover" data-category="3d" aria-label="进入 三维设计 分类，依次浏览 6 件作品">
+        <img src="assets/chapter-04.jpg" alt="Part.04 三维设计 分类封面">
+        <span class="category-head"><span class="category-tag">PART 04</span></span>
+        <span class="category-body"><h3>三维设计</h3><span class="category-en">3D DESIGN</span><span class="category-count">点击浏览 →</span></span>
+      </button>
+      <button class="category-cover" data-category="video" aria-label="进入 视频制作 分类，依次播放 3 支视频">
+        <img src="assets/chapter-05.jpg" alt="Part.05 视频制作 分类封面">
+        <span class="category-head"><span class="category-tag">PART 05</span></span>
+        <span class="category-body"><h3>视频制作</h3><span class="category-en">VIDEO PRODUCTION</span><span class="category-count">点击浏览 →</span></span>
+      </button>
+      <button class="category-cover" data-category="ip" aria-label="进入 IP衍生 分类，浏览 1 件作品">
+        <img src="assets/chapter-06.jpg" alt="Part.06 IP衍生 分类封面">
+        <span class="category-head"><span class="category-tag">PART 06</span></span>
+        <span class="category-body"><h3>IP衍生</h3><span class="category-en">IP DERIVATIVES</span><span class="category-count">点击浏览 →</span></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- 随手拍 -->
+<section data-page-node-id="JuwjBmOtxa1GHADJAYEhKP" class="section life" id="life">
+  <div data-page-node-id="HCvzkxCOdoFAZDnbfFwDss" class="container">
+    <div data-page-node-id="d0DavYnUmrboqKso39vKuR" class="sec-head reveal">
+      <div data-page-node-id="zibLDlFmXTvdiY1Irx12dm" class="sec-en">Life &amp; Moments</div>
+      <h2 data-page-node-id="w3W80jMm8ZZrZKvRnh3gvC" class="sec-title">随手<span data-page-node-id="UNxwZjDMkYvoEDHj0foi1q" class="accent">拍</span></h2>
+      <p data-page-node-id="XlihXOJOYAJBNOpAPYeUvn" class="sec-sub">设计源于生活，镜头捕捉的每一个瞬间都是灵感的来源。</p>
+      <div data-page-node-id="Lvnzr2IgSNgZJN01bV1qk2" class="divider"></div>
+    </div>
+    <div data-page-node-id="YE14G7adOH5z3Pj3AiPG9N" class="life-grid reveal">
+      <!-- 随手拍相册入口：每个模块对应一个独立相册，照片在下方 JS 的 LIFE_ALBUMS 中配置 -->
+      <div data-page-node-id="cuorZxKKUbwAWuXKzZhuvu" class="life-item" data-album="city" data-title="城市与风景" data-sub="镜头下的城市肌理" role="button" tabindex="0" aria-label="查看城市与风景相册">
+        <img data-page-node-id="TgcY0rEdZt4JMh542lQyza" src="assets/thumbs/thumb-19.jpg" alt="城市与风景摄影作品" loading="lazy">
+        <div data-page-node-id="Zh6qCn1tURkCE8UZRKH84K" class="life-cap"><h3 data-page-node-id="aj093iHRar5xhD8JRTSZEp">城市与风景</h3><span data-page-node-id="lWeHCdqjDIOcMa07gAM6yu">镜头下的城市肌理</span></div>
+      </div>
+      <div data-page-node-id="48WH54upEZFbPwUzq6qOFl" class="life-item" data-album="museum" data-title="博物馆与生活" data-sub="日常里的小确幸" role="button" tabindex="0" aria-label="查看博物馆与生活相册">
+        <img data-page-node-id="5vVu0ileeEuY43V7erBRtE" src="assets/thumbs/thumb-20.jpg" alt="博物馆与生活摄影作品" loading="lazy">
+        <div data-page-node-id="FJaqJyyVigRUPGKAScN54x" class="life-cap"><h3 data-page-node-id="3H0nlsR05KRaMj9yEvkyiR">博物馆与生活</h3><span data-page-node-id="B3wvST7C0DXSNQQ8eHqatG">日常里的小确幸</span></div>
+      </div>
+      <div data-page-node-id="s4rOxuTKi7SGq9f7A9r676" class="life-item" data-album="music" data-title="音乐现场" data-sub="氛围与光影的狂欢" role="button" tabindex="0" aria-label="查看音乐现场相册">
+        <img data-page-node-id="J6FJrhxtntzSf4hpkWmNeg" src="assets/thumbs/thumb-21.jpg" alt="音乐现场摄影作品" loading="lazy">
+        <div data-page-node-id="UmcWbLvcQ0pFcgQghPpw8B" class="life-cap"><h3 data-page-node-id="2ZYDLnLIzkDNQQ98FsKjBb">音乐现场</h3><span data-page-node-id="ce8wDjWuQO28iTWhAujpL6">氛围与光影的狂欢</span></div>
+      </div>
+    </div>
+
+    <!-- 手作时光：生活板块内的小节，不作独立导航 -->
+    <div class="craft-block reveal">
+      <div class="craft-head">
+        <p class="sec-sub">审美、耐心与动手能力，在工作与生活中始终如一。</p>
+        <div class="divider"></div>
+      </div>
+      <div class="craft-marquee reveal" aria-label="手作照片自动轮播">
+        <div class="cm-track">
+          <img src="assets/crafts/craft-01.jpg" alt="水拓画团扇">
+          <img src="assets/crafts/craft-02.jpg" alt="钩针钥匙扣">
+          <img src="assets/crafts/craft-03.jpg" alt="流浪地球金属模型拼装">
+          <img src="assets/crafts/craft-04.jpg" alt="手绘陶瓷杯碟">
+          <img src="assets/crafts/craft-05.jpg" alt="苔藓微景观">
+          <img src="assets/crafts/craft-06.jpg" alt="手工陶艺拉坯">
+          <img src="assets/crafts/craft-07.jpg" alt="金属机械模型挂件">
+          <img src="assets/crafts/craft-08.jpg" alt="石塑粘土新年磁贴">
+          <img src="assets/crafts/craft-09.jpg" alt="钩织圣诞花环">
+          <img src="assets/crafts/craft-10.jpg" alt="微颗粒积木熊">
+          <img src="assets/crafts/craft-11.jpg" alt="手绘图案雨伞">
+          <img src="assets/crafts/craft-12.jpg" alt="石塑粘土葫芦挂饰">
+          <img src="assets/crafts/craft-13.jpg" alt="钩针水果网袋">
+          <img src="assets/crafts/craft-14.jpg" alt="高达积木模型">
+          <img src="assets/crafts/craft-15.jpg" alt="气球造型兔兔花束">
+          <img src="assets/crafts/craft-16.jpg" alt="怪盗基德手绘瓷盘">
+          <img src="assets/crafts/craft-17.jpg" alt="流浪地球UEG机器人模型">
+          <img src="assets/crafts/craft-18.jpg" alt="QQ企鹅公仔配钩针草帽">
+          <img src="assets/crafts/craft-19.jpg" alt="新年纸杯蛋糕烘焙">
+          <img src="assets/crafts/craft-01.jpg" alt="" aria-hidden="true">
+          <img src="assets/crafts/craft-02.jpg" alt="" aria-hidden="true">
+          <img src="assets/crafts/craft-03.jpg" alt="" aria-hidden="true">
+          <img src="assets/crafts/craft-04.jpg" alt="" aria-hidden="true">
+          <img src="assets/crafts/craft-05.jpg" alt="" aria-hidden="true">
+          <img src="assets/crafts/craft-06.jpg" alt="" aria-hidden="true">
+          <img src="assets/crafts/craft-07.jpg" alt="" aria-hidden="true">
+          <img src="assets/crafts/craft-08.jpg" alt="" aria-hidden="true">
+          <img src="assets/crafts/craft-09.jpg" alt="" aria-hidden="true">
+          <img src="assets/crafts/craft-10.jpg" alt="" aria-hidden="true">
+          <img src="assets/crafts/craft-11.jpg" alt="" aria-hidden="true">
+          <img src="assets/crafts/craft-12.jpg" alt="" aria-hidden="true">
+          <img src="assets/crafts/craft-13.jpg" alt="" aria-hidden="true">
+          <img src="assets/crafts/craft-14.jpg" alt="" aria-hidden="true">
+          <img src="assets/crafts/craft-15.jpg" alt="" aria-hidden="true">
+          <img src="assets/crafts/craft-16.jpg" alt="" aria-hidden="true">
+          <img src="assets/crafts/craft-17.jpg" alt="" aria-hidden="true">
+          <img src="assets/crafts/craft-18.jpg" alt="" aria-hidden="true">
+          <img src="assets/crafts/craft-19.jpg" alt="" aria-hidden="true">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 结尾 / 联系 -->
+<section data-page-node-id="TVgQ7kIXOeb3UFRHzxxhOR" class="contact" id="contact">
+  <div data-page-node-id="51Z915JHGOE8hIeldElgBo" class="container">
+    <div data-page-node-id="o8COkiHC0hp2PrVbdo30PO" class="contact-text reveal">
+      <div data-page-node-id="qM3mgnl3We6i0vARsnMQk6" class="contact-kicker">THANK YOU FOR WATCHING</div>
+      <h2 data-page-node-id="eXPMYpOBPVOBNnR1b6kJ41">谢谢<span data-page-node-id="La6UwSNVv3QfzEOtbn2e3Y">浏览</span></h2>
+      <div data-page-node-id="MDuMSlDDsUxH01FMLfcvtl" class="lead">期待与你的每一次合作。</div>
+      <p data-page-node-id="UkXSVfV24WiKYcwkZSEHgS">如果你对我的设计感兴趣，或有任何合作意向，欢迎随时与我联系，让我们一起创造更多精彩的作品。</p>
+      <a data-page-node-id="gMr793FacvR3N7g1nrERDR" href="mailto:sunxueqiu@163.com" class="contact-mail"><span class="contact-mail-icon" aria-hidden="true">✉</span><span>sunxueqiu@163.com</span></a>
+    </div>
+    <div data-page-node-id="tA2p1Q1qUNOHFEtu3zP5NS" class="contact-visual reveal">
+      <div data-page-node-id="WctymHpoAMOYFASJL3Sh2Z" class="contact-ring"></div>
+      <img data-page-node-id="hXBQD2IdmRRbBC4NEwUcxW" class="contact-img" src="assets/ending-character.png" alt="孙学秋使用笔记本电脑的卡通形象">
+    </div>
+  </div>
+</section>
+
+<!-- 页脚 -->
+<footer data-page-node-id="dB4ISCVqIHvKLRmjw5pwpy" class="footer">
+  <div data-page-node-id="ZGGC6y05lVY4B1sVyTbt3d" class="container">
+    <span data-page-node-id="2ocTlsSBsWoC1sUPnAoCLp">© 2026 <b data-page-node-id="UrxpJkxBRZouhxkKX3xdBS">孙学秋</b> All Rights Reserved. | 个人练习作品版权归本人，商业项目版权归属对应公司。</span>
+    <span class="footer-license">许可声明：本站全部图片、视频及文件仅供个人作品集在线展示使用。未经许可，任何人不得以任何形式下载、复制、留存或传播上述内容。</span>
+    <a data-page-node-id="TaaiH1McWyA6GsPqZlii2b" href="#home" class="to-top">返回顶部 ↑</a>
+  </div>
+</footer>
+
+<!-- 灯箱 -->
+<div data-page-node-id="ebbtOsvfbxM6VGANw3Wd0V" class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="作品大图预览">
+  <span class="lb-glow" aria-hidden="true"></span>
+  <button data-page-node-id="T7Uyi9MBalv4XEsbs6cGlq" class="lb-nav lb-prev" id="lbPrev" aria-label="上一张"><svg class="lb-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
+  <figure data-page-node-id="DBSPfE6qE0vb1H3SQDS3tE" class="lb-figure">
+    <div class="lb-masonry" id="lbMasonry" aria-label="相册瀑布流"></div>
+    <img data-page-node-id="kFeTv6Z1FT1y88FTFyjdDW" id="lbImg" alt="作品大图">
+    <video id="lbVideo" controls playsinline preload="metadata" controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback></video>
+    <figcaption id="lbCap" class="lb-cap" hidden><b id="lbCapTitle"></b><span id="lbCapSub"></span></figcaption>
+  </figure>
+  <button class="lb-back" id="lbBack" aria-label="返回瀑布流" style="display:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>返回相册</button>
+  <div class="lb-zoombar" aria-hidden="false">
+    <button id="lbFit" class="lb-fitbtn" aria-label="整图预览" style="display:none"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/></svg></button>
+    <button id="lbZoomOut" aria-label="缩小"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35M8 11h6"/></svg></button>
+    <span id="lbPct" class="lb-pct" aria-label="当前缩放比例">100%</span>
+    <button id="lbZoomIn" aria-label="放大"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35M8 11h6M11 8v6"/></svg></button>
+  </div>
+  <button data-page-node-id="xSDkZUs6ZKr8yk5hyPqa0Y" class="lb-nav lb-next" id="lbNext" aria-label="下一张"><svg class="lb-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
+  <span class="lb-count" id="lbCount" aria-hidden="true"></span>
+  <span class="lb-disclaimer">*案例预览，信息已做脱敏处理*</span>
+</div>
+
+<script data-page-node-id="5BfVCI6ewlvCjRClBEL9Xi" data-pnid-children="SPac9h4z6DNJYtWC8Eaeo0">
+(function(){
+  'use strict';
+  var ease = 'cubic-bezier(.22,1,.36,1)';
+
+  /* ---------- 导航栏状态 & 进度条 ---------- */
+  var nav = document.getElementById('nav');
+  var progress = document.getElementById('progress');
+  var navLinks = document.querySelectorAll('.nav-links a');
+  var sections = ['home','about','works','life','contact'].map(function(id){return document.getElementById(id);});
+
+  function onScroll(){
+    var y = window.scrollY || document.documentElement.scrollTop;
+    nav.classList.toggle('scrolled', y > 60);
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (h > 0 ? (y/h*100) : 0) + '%';
+    // 高亮当前区块
+    var cur = '';
+    sections.forEach(function(s){
+      if(s && s.getBoundingClientRect().top <= window.innerHeight*0.4) cur = s.id;
+    });
+    navLinks.forEach(function(a){
+      a.classList.toggle('active', a.getAttribute('href') === '#'+cur);
+    });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* ---------- 移动端菜单 ---------- */
+  var hamburger = document.getElementById('hamburger');
+  var menu = document.getElementById('navLinks');
+  hamburger.addEventListener('click', function(){
+    var open = menu.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', open ? 'true':'false');
+  });
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      menu.classList.remove('open');
+      hamburger.setAttribute('aria-expanded','false');
+    });
+  });
+
+  /* ---------- 手作走马灯交互：悬停中部暂停，最左缘倒播，最右缘加速 ---------- */
+  (function(){
+    var mq = document.querySelector('.craft-marquee');
+    var track = mq && mq.querySelector('.cm-track');
+    if(!mq || !track || typeof track.getAnimations !== 'function') return;
+    if(window.matchMedia('(hover:none)').matches) return;   /* 触屏设备：滑动浏览，不启用悬停交互 */
+    var EDGE = 0.18;                       /* 左右各 18% 为触发区 */
+    function anim(){ return track.getAnimations()[0] || null; }
+    mq.addEventListener('mousemove', function(e){
+      var a = anim(); if(!a) return;
+      var r = mq.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width;
+      if(x < EDGE){                        /* 最左侧：倒播 */
+        if(a.currentTime < 500){           /* 已倒到本轮回点时，跳到轮末（视觉等同位置）继续倒播 */
+          var d = a.effect.getComputedTiming().duration;
+          if(d && isFinite(d)) a.currentTime = d;
+        }
+        if(a.playState === 'paused') a.play();
+        a.playbackRate = -1;
+      } else if(x > 1 - EDGE){             /* 最右侧：3 倍速 */
+        if(a.playState === 'paused') a.play();
+        a.playbackRate = 3;
+      } else {                             /* 中部：暂停 */
+        a.playbackRate = 1;
+        a.pause();
+      }
+    });
+    mq.addEventListener('mouseleave', function(){
+      var a = anim(); if(!a) return;
+      a.playbackRate = 1;
+      a.play();
+    });
+  })();
+
+  /* ---------- 滚动显现动画 ---------- */
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    },{threshold:0.12});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+    // 作品卡片逐个显现
+    var io2 = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          var cards = e.target.querySelectorAll('.category-cover,.life-item');
+          cards.forEach(function(c,i){
+            c.style.opacity='0'; c.style.transform='translateY(20px)';
+            c.style.transition='opacity .55s '+ease+', transform .55s '+ease;
+            setTimeout(function(){c.style.opacity='1';c.style.transform='none';}, i*70);
+          });
+          io2.unobserve(e.target);
+        }
+      });
+    },{threshold:0.08});
+    document.querySelectorAll('.category-grid, .life-grid').forEach(function(el){io2.observe(el);});
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});
+  }
+
+  /* ---------- 数字滚动动画 ---------- */
+  var counters = document.querySelectorAll('.count');
+  function runCounter(el){
+    var to = parseInt(el.getAttribute('data-to'),10), start=0, dur=1200;
+    var t0 = performance.now();
+    function step(t){
+      var p = Math.min((t-t0)/dur,1);
+      var eased = 1-Math.pow(1-p,3);
+      el.textContent = Math.round(to*eased);
+      if(p<1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  if('IntersectionObserver' in window){
+    var cio = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ runCounter(e.target); cio.unobserve(e.target); }
+      });
+    },{threshold:0.5});
+    counters.forEach(function(c){cio.observe(c);});
+  } else { counters.forEach(runCounter); }
+
+  /* ============================================================
+     作品集分类作品（点击分类封面后，按顺序依次展示该类别作品）
+     ------------------------------------------------------------
+     键名 = data-category，数组顺序 = 展示顺序。
+     每项：{ src: 作品主图, title: 作品名, sub: 说明 }
+     想调整顺序或换图：改下面数组即可；想换成该作品的 5 张组图，
+     把 src 换成对应 work-XX-N.jpg 并多加几项即可。
+     ============================================================ */
+  var CATEGORY_ALBUMS = {
+    graphic: [
+      { src:'assets/portfolio-03.jpg', title:'VI 标识建设', sub:'MIRALLON 品牌视觉识别系统' },
+      { src:'assets/portfolio-04.jpg', title:'品牌物料设计', sub:'MAXUS 品牌物料与包装' },
+      { src:'assets/portfolio-05.jpg', title:'活动视觉设计', sub:'年会盛典 · 会务 KV' },
+      { src:'assets/portfolio-06.jpg', title:'产品方案排版', sub:'企业产品方案设计' },
+      { src:'assets/portfolio-07.jpg', title:'节日海报设计', sub:'公众号节日主题海报' }
+    ],
+    ui: [
+      { src:'assets/portfolio-09.jpg', title:'可视化数据大屏', sub:'设备管理后台 · 数据可视化' },
+      { src:'assets/portfolio-10.jpg', title:'终端识别系统', sub:'掌静脉识别终端 UI' },
+      { src:'assets/portfolio-11.jpg', title:'小程序布局设计', sub:'积分商城 · 智能客服' }
+    ],
+    illust: [
+      { src:'assets/portfolio-13.jpg', title:'角色概念设计', sub:'SCAVENGERS 角色设定' },
+      { src:'assets/portfolio-14.jpg', title:'手绘涂鸦', sub:'静物 · 人物 · 场景' }
+    ],
+    '3d': [
+      { src:'assets/portfolio-16.jpg', title:'Blender 建模渲染', sub:'3D 场景与产品渲染' },
+      { type:'video', src:'assets/videos/d4.mp4', poster:'assets/videos/d4.jpg', title:'3D 动态渲染 · 04', sub:'Blender 建模渲染 · 动态演示' },
+      { src:'assets/portfolio-17.jpg', title:'AIGC 文生图', sub:'AI 视觉创作' }
+    ],
+    ip: [
+      { src:'assets/portfolio-18.jpg', title:'影视 IP 延展周边', sub:'影视周边创意设计' }
+    ],
+    video: [
+      { type:'video', src:'assets/videos/v1.mp4', poster:'assets/videos/v1.jpg', title:'人脸识别车辆解锁及启动系统', sub:'红点奖参赛视频' },
+      { type:'video', src:'assets/videos/v6.mp4', poster:'assets/videos/v6.jpg', title:'B 柱生物识别智能进入模块', sub:'产品功能演示视频' }
+    ]
+  };
+
+  /* ---------- 分类封面：点击后依次展示该类别作品 ---------- */
+  document.querySelectorAll('.category-cover').forEach(function(el){
+    var key = el.getAttribute('data-category');
+    var works = CATEGORY_ALBUMS[key] || [];
+    var set = works.map(function(w){
+      return { src: w.src, title: w.title, sub: w.sub || '', type: w.type || 'image', poster: w.poster || '',
+               cap: w.type==='video' && key==='video',        // 仅"视频制作"模块的播放页显示标题/描述
+               allowTall: true };                              // 作品集长图自适应展示
+    });
+    el.addEventListener('click', function(){ lbDisclaimerOn = (key==='graphic' || key==='ui'); if(set.length) openSet(set, 0); });
+    el.addEventListener('keydown', function(e){
+      if(e.key==='Enter'||e.key===' '){ e.preventDefault(); lbDisclaimerOn = (key==='graphic' || key==='ui'); if(set.length) openSet(set,0); }
+    });
+  });
+
+  /* ============================================================
+     随手拍相册数据（图片占位）
+     ------------------------------------------------------------
+     每个相册是一个数组，数组里的每一项代表一张单独展示的照片：
+       { src: '图片路径', caption: '照片说明（可留空）' }
+     想换成自己的照片：直接替换 src 的路径即可，支持任意张数。
+     新增/删除照片后，页面模块上显示的“N 张”会自动更新。
+     ============================================================ */
+  var LIFE_ALBUMS = {
+    city: {                       // 城市与风景（灯箱内以满屏瀑布流展示）
+      title: '城市与风景',
+      masonry: true,
+      photos: [
+        { src: 'assets/life/city-01.jpg', caption: '球场围网与麦当劳风筝' },
+        { src: 'assets/life/city-02.jpg', caption: '白塔与红花' },
+        { src: 'assets/life/city-03.jpg', caption: '郁金香花海' },
+        { src: 'assets/life/city-04.jpg', caption: '云层与城市天际线' },
+        { src: 'assets/life/city-05.jpg', caption: '江南园林 · 绿荫石桥' },
+        { src: 'assets/life/city-06.jpg', caption: '溪水白花' },
+        { src: 'assets/life/city-07.jpg', caption: '彩色门窗墙' },
+        { src: 'assets/life/city-08.jpg', caption: '赛里木湖 · 天鹅展翅' },
+        { src: 'assets/life/city-09.jpg', caption: '梅花枝头春意' },
+        { src: 'assets/life/city-10.jpg', caption: '夜色金身大佛' },
+        { src: 'assets/life/city-11.jpg', caption: '银色曲面建筑穹顶' },
+        { src: 'assets/life/city-12.jpg', caption: '傣式白塔与棕榈' },
+        { src: 'assets/life/city-13.jpg', caption: '城堡与圣诞花环' },
+        { src: 'assets/life/city-14.jpg', caption: '粉白蔷薇花墙' },
+        { src: 'assets/life/city-15.jpg', caption: '秋叶红灯笼' },
+        { src: 'assets/life/city-16.jpg', caption: '雪中古塔' },
+        { src: 'assets/life/city-17.jpg', caption: '楼阁夜色与倒影' },
+        { src: 'assets/life/city-18.jpg', caption: '石雕僧人与卧石' },
+        { src: 'assets/life/city-19.jpg', caption: '七彩丹霞公路' },
+        { src: 'assets/life/city-20.jpg', caption: '朱红宝塔' },
+        { src: 'assets/life/city-21.jpg', caption: '金佛与傣式屋顶' },
+        { src: 'assets/life/city-22.jpg', caption: '自由高达立像', featured: true },
+        { src: 'assets/life/city-23.jpg', caption: '屋檐脊兽与蓝天' },
+        { src: 'assets/life/city-24.jpg', caption: '花帽挂饰墙' },
+        { src: 'assets/life/city-25.jpg', caption: '蔷薇与古建门楼' },
+        { src: 'assets/life/city-26.jpg', caption: '白色郁金香特写' },
+        { src: 'assets/life/city-27.jpg', caption: '喀什老城全景与电视塔' },
+        { src: 'assets/life/city-28.jpg', caption: '桥头镇水兽俯瞰江水' },
+        { src: 'assets/life/city-29.jpg', caption: '斜拉桥 · 逆光' },
+        { src: 'assets/life/city-30.jpg', caption: '草原骏马' }
+      ]
+    },
+    museum: {                     // 博物馆与生活
+      title: '博物馆与生活',
+      masonry: true,
+      photos: [
+        { src: 'assets/life/museum-01.jpg', caption: '三星堆 · 青铜面具阵列' },
+        { src: 'assets/life/museum-02.jpg', caption: '唐俑新语 · 手办群像' },
+        { src: 'assets/life/museum-03.jpg', caption: '白瓷飞天 · 仕女特写' },
+        { src: 'assets/life/museum-04.jpg', caption: '神奇女侠 · 收藏人偶' },
+        { src: 'assets/life/museum-05.jpg', caption: '铜奔马 · 马踏飞燕' },
+        { src: 'assets/life/museum-06.jpg', caption: '白瓷飞天 · 全身像' },
+        { src: 'assets/life/museum-07.jpg', caption: '海拉 · 递锤瞬间' },
+        { src: 'assets/life/museum-08.jpg', caption: '海拉 · 王冠与披风' },
+        { src: 'assets/life/museum-09.jpg', caption: '当代艺术 · 链条装置' },
+        { src: 'assets/life/museum-10.jpg', caption: '白瓷祥云 · 花卉特写' },
+        { src: 'assets/life/museum-11.jpg', caption: '白瓷观音坐像' },
+        { src: 'assets/life/museum-12.jpg', caption: '海拉 · 侧身特写' },
+        { src: 'assets/life/museum-13.jpg', caption: '机械臂 · 展陈装置' },
+        { src: 'assets/life/museum-14.jpg', caption: '金饼 · 文物阵列' },
+        { src: 'assets/life/museum-15.jpg', caption: '神奇女侠 · 持剑' },
+        { src: 'assets/life/museum-16.jpg', caption: '素体手 · 关节特写' },
+        { src: 'assets/life/museum-17.jpg', caption: '下午茶 · 草莓冰与焦糖布蕾' },
+        { src: 'assets/life/museum-18.jpg', caption: '生日甜点 · 雪怪与特调' },
+        { src: 'assets/life/museum-19.jpg', caption: '草莓拿破仑 · Drunk Baker' },
+        { src: 'assets/life/museum-20.jpg', caption: '窗边茶点 · 敦煌午后' }
+      ]
+    },
+    music: {                      // 音乐现场
+      title: '音乐现场',
+      masonry: true,
+      photos: [
+        { src: 'assets/life/music-01.jpg', caption: '音乐节 · 烟雾光影' },
+        { src: 'assets/life/music-02.jpg', caption: 'Livehouse · 歌手特写' },
+        { src: 'assets/life/music-03.jpg', caption: 'NICE · 光束舞台' },
+        { src: 'assets/life/music-04.jpg', caption: 'AMOK · 舞台大屏' },
+        { src: 'assets/life/music-05.jpg', caption: '演唱会 · 场馆全景' },
+        { src: 'assets/life/music-06.jpg', caption: 'Livehouse · Faux Fur 舞台' },
+        { src: 'assets/life/music-07.jpg', caption: '音乐节 · 夜场大屏' }
+      ]
+    }
+  };
+
+  /* ---------- 灯箱（作品 / 随手拍相册 共用） ---------- */
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lbImg');
+  var lbVideo = document.getElementById('lbVideo');
+  var lbCount = document.getElementById('lbCount');
+  var curSet = [];        // 当前展示的数据集：[{src,title,sub,type,poster}, ...]
+  var current = 0;
+  var lbMode = 'single';  // 灯箱模式：single 单张 / masonry 瀑布流
+  var lbMasonryNav = false; // 单张视图来自瀑布流时隐藏上/下张切换
+  var lbMasonry = document.getElementById('lbMasonry');
+  var lbBack = document.getElementById('lbBack');
+  var lbZoombar = document.querySelector('.lb-zoombar');
+  var lbPct = document.getElementById('lbPct');
+  var lbDisclaimer = document.querySelector('.lb-disclaimer');
+  var lbDisclaimerOn = false; // 右下角提示仅在【平面设计】【界面设计】模块灯箱显示
+
+  /* 灯箱缩放：连续比例缩放，百分比真实可控
+     - lbDefW：默认渲染宽度（作品集桌面1360/移动端响应式；随手拍等比）
+     - lbScale：相对默认宽度的倍数（1=默认），+/- 按 ZOOM_STEP 等比步进，可连续缩放
+     - lbMinScale：整图适配视口的最小倍数（<1）；lbMaxScale：放大上限（满屏=视口宽）
+     - 目标宽度 = lbDefW × lbScale；百分比 = 目标宽度 / naturalWidth × 100% */
+  var lbDefW = 0, lbScale = 1, lbMinScale = 1, lbMaxScale = 1;
+  var ZOOM_STEP = 1.25;
+  function calcBounds(){
+    var nw = lbImg.naturalWidth || 1, nh = lbImg.naturalHeight || 1;
+    var fitW = Math.min(lbDefW, lb.clientWidth, nw * (lb.clientHeight - 12) / nh);
+    lbMinScale = Math.min(1, fitW / Math.max(1, lbDefW));
+    // 放大上限 = 满屏视口宽度（不超过视口，无需 2 倍）
+    lbMaxScale = Math.max(1, lb.clientWidth / Math.max(1, lbDefW));
+  }
+  function targetWidth(){ return lbDefW * lbScale; }
+  function updatePct(){
+    if(!lbPct) return;
+    if(!lbDefW || lbImg.style.display === 'none' || !lbImg.naturalWidth){ lbPct.textContent = '--'; return; }
+    var pct = Math.round(targetWidth() / lbImg.naturalWidth * 100);
+    if(pct < 1) pct = 1;
+    lbPct.textContent = pct + '%';
+  }
+  function applyZoom(){
+    if(lbImg.style.display === 'none' || !lbImg.naturalWidth){ updatePct(); return; }
+    var w = targetWidth();
+    if(Math.abs(lbScale - 1) < .001){
+      lbImg.classList.remove('zoomed');
+      lbImg.style.width = ''; lbImg.style.height = ''; lbImg.style.maxWidth = '';
+      lb.classList.remove('lb-zooming');
+      lbImg.style.cursor = 'zoom-in';
+    } else {
+      lbImg.classList.add('zoomed');
+      lbImg.style.maxWidth = 'none';
+      lbImg.style.width = Math.round(w) + 'px';
+      lbImg.style.height = 'auto';
+      lb.classList.toggle('lb-zooming', w > lb.clientWidth + 1);
+      lbImg.style.cursor = 'zoom-out';
+    }
+    updatePct();
+  }
+  function measureBase(){
+    // 图片加载后：清除内联宽度，测得默认渲染宽度并重算缩放边界
+    lbImg.style.width = ''; lbImg.style.height = ''; lbImg.style.maxWidth = '';
+    lbImg.classList.remove('zoomed');
+    lbDefW = lbImg.getBoundingClientRect().width;
+    calcBounds();
+    lbScale = 1;
+    applyZoom();
+  }
+  function resetZoom(){
+    lbScale = 1; lbDefW = 0; lbMinScale = 1; lbMaxScale = 1;
+    updatePct();
+  }
+  function setScale(ns, center, instant){
+    ns = Math.min(lbMaxScale, Math.max(lbMinScale, ns));
+    if(Math.abs(ns - lbScale) < .001) return;
+    lbScale = ns;
+    applyZoom();
+    if(center){
+      if(Math.abs(lbScale - lbMinScale) < .001){ lb.scrollTop = 0; lb.scrollLeft = Math.max(0,(lb.scrollWidth - lb.clientWidth)/2); }
+      else lbImg.scrollIntoView({block:'center', inline:'center', behavior: instant ? 'auto' : 'smooth'});
+    }
+  }
+  function zoomStep(dir, center, instant){ setScale(dir > 0 ? lbScale * ZOOM_STEP : lbScale / ZOOM_STEP, center, instant); }
+  lbImg.addEventListener('click', function(){
+    if(lbScale > 1.001) setScale(1, true);   // 点图片：放大态 → 还原默认
+    else zoomStep(1, true);                   // 默认态 → 放大一档
+  });
+  document.getElementById('lbFit').addEventListener('click', function(e){ e.stopPropagation(); setScale(lbMinScale, true); });
+  document.getElementById('lbZoomIn').addEventListener('click', function(e){ e.stopPropagation(); zoomStep(1, true); });
+  document.getElementById('lbZoomOut').addEventListener('click', function(e){ e.stopPropagation(); zoomStep(-1, true); });
+  // 点击百分比：输入精确缩放百分比
+  if(lbPct){
+    lbPct.style.cursor = 'pointer';
+    lbPct.title = '点击输入缩放百分比';
+    lbPct.addEventListener('click', function(e){
+      e.stopPropagation();
+      if(!lbDefW || lbImg.style.display === 'none' || !lbImg.naturalWidth) return;
+      var cur = Math.round(targetWidth() / lbImg.naturalWidth * 100);
+      var v = window.prompt('输入缩放百分比（1–800）', cur);
+      if(v === null) return;
+      v = parseFloat(v);
+      if(!isFinite(v) || v <= 0) return;
+      setScale(lbImg.naturalWidth * v / 100 / lbDefW, true);
+    });
+  }
+  window.addEventListener('resize', function(){
+    if(lb && lb.classList.contains('show') && lbImg.style.display !== 'none' && lbImg.naturalWidth){
+      if(Math.abs(lbScale - 1) < .001) lbDefW = lbImg.getBoundingClientRect().width; // 移动端默认宽度随视口变化
+      calcBounds();
+      updatePct();
+    }
+  });
+  // 鼠标滚轮缩放：向上放大、向下缩小；到边界时不拦截，保留长图滚动能力
+  lb.addEventListener('wheel', function(e){
+    if(lbMode !== 'single' || lbImg.style.display === 'none' || !lbImg.naturalWidth) return;
+    var dir = e.deltaY < 0 ? 1 : -1;
+    var next = Math.min(lbMaxScale, Math.max(lbMinScale, dir > 0 ? lbScale * ZOOM_STEP : lbScale / ZOOM_STEP));
+    if(Math.abs(next - lbScale) < .001) return; // 已到上/下限，不拦截，交给原生滚动
+    e.preventDefault();
+    zoomStep(dir, true, true);
+  }, { passive: false });
+
+  // 防下载：禁右键（视频上）
+  if(lbVideo) lbVideo.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+
+  /* ---------- 素材保护：图片/视频禁止右键、拖拽、长按保存（页面级） ---------- */
+  ['contextmenu','dragstart'].forEach(function(ev){
+    document.addEventListener(ev, function(e){
+      var t = e.target;
+      if(t && (t.tagName==='IMG' || t.tagName==='VIDEO' || (t.parentElement && t.parentElement.tagName==='PICTURE'))) e.preventDefault();
+    });
+  });
+  document.addEventListener('keydown', function(e){
+    if((e.ctrlKey || e.metaKey) && (e.key==='s' || e.key==='S')) e.preventDefault();  // 屏蔽 Ctrl/Cmd+S
+  });
+
+  // 自动生成模块上显示的照片张数
+  Object.keys(LIFE_ALBUMS).forEach(function(key){
+    var badge = document.getElementById(key+'Count');
+    if(badge) badge.textContent = LIFE_ALBUMS[key].photos.length;
+  });
+
+  function render(i){
+    if(!curSet.length) return;
+    lbMasonry.classList.remove('on');
+    if(i<0) i = curSet.length-1;
+    if(i>=curSet.length) i = 0;
+    current = i;
+    var d = curSet[i];
+    // 播放页标题/描述：仅"视频制作"模块的视频显示
+    var lbCap = document.getElementById('lbCap');
+    if(d.type==='video' && d.cap){
+      lbCap.hidden = false;
+      document.getElementById('lbCapTitle').textContent = d.title||'';
+      document.getElementById('lbCapSub').textContent = d.sub||'';
+    } else { lbCap.hidden = true; }
+    // 视频播放界面：不显示放大/缩小按钮与右下角提示文字
+    if(d.type==='video'){
+      lbZoombar.style.display = 'none';
+      lbDisclaimer.style.display = 'none';
+    } else {
+      lbZoombar.style.display = 'flex';
+      lbDisclaimer.style.display = lbDisclaimerOn ? '' : 'none';
+    }
+    if(d.type==='video'){
+      lbImg.style.display = 'none';
+      lbVideo.style.display = 'block';
+      lbVideo.poster = d.poster||'';
+      lbVideo.src = d.src;
+      document.querySelector('.lb-figure').classList.add('lb-video-mode');   // 视频模式：视口内居中
+      var pv = lbVideo.play(); if(pv && pv.catch) pv.catch(function(){});
+    } else {
+      document.querySelector('.lb-figure').classList.remove('lb-video-mode');
+      lbVideo.pause();
+      lbVideo.style.display = 'none';
+      lbVideo.removeAttribute('src');
+      lbVideo.load();
+      lbImg.style.display = 'block';
+      // 长图自适应：加载后检测高宽比>2 且来自作品集时，取消固定高度完整展示
+      lbImg.onload = function(){
+        var ratio = this.naturalHeight / Math.max(1, this.naturalWidth);
+        this.classList.toggle('lb-tall', !!d.allowTall && ratio > 2);
+        measureBase();
+      };
+      lbImg.src = d.src;
+      lbImg.alt = d.title||'作品大图';
+    }
+    resetZoom();
+    /* 「全览」按钮仅作品集单图显示；随手拍单张在桌面端视口内居中 */
+    document.getElementById('lbFit').style.display = (d.type !== 'video' && d.src.indexOf('assets/portfolio') !== -1) ? '' : 'none';
+    document.querySelector('.lb-figure').classList.toggle('lb-center-mode', d.type !== 'video' && d.src.indexOf('assets/life/') !== -1);
+    lbCount.textContent = (i+1)+' / '+curSet.length;
+    var nav = !lbMasonryNav && curSet.length>1;
+    document.getElementById('lbPrev').style.display = nav?'grid':'none';
+    document.getElementById('lbNext').style.display = nav?'grid':'none';
+    lb.scrollTop = 0;
+  }
+  function openSet(set, i, mode){
+    curSet = set;
+    if(mode==='masonry'){ showMasonry(); }
+    else { lbMasonryNav = false; lbMode = 'single'; lbZoombar.style.display = 'flex'; lbDisclaimer.style.display = lbDisclaimerOn ? '' : 'none'; render(i); }
+    lb.classList.add('show');
+    document.body.classList.add('lb-open');
+    lb.scrollTop = 0;
+  }
+  /* 瀑布流模式：全部照片满屏多列自适应排布，点击单张进入大图查看。
+     每次打开其余照片随机打乱；焦点图（featured）固定显示在中心靠上位置
+     （多列宽屏：水平居中且位于上部；窄屏两列：靠前显示）。 */
+  function masonryHTML(set){
+    return set.map(function(d, idx){
+      return '<img src="'+d.src+'" alt="'+(d.sub||'照片')+'" loading="lazy" data-i="'+idx+'">';
+    }).join('');
+  }
+  function showMasonry(){
+    lbMode = 'masonry';
+    lbMasonryNav = true;
+    lbImg.style.display = 'none';
+    lbImg.removeAttribute('src');
+    lbVideo.pause(); lbVideo.style.display = 'none'; lbVideo.removeAttribute('src'); lbVideo.load();
+    // 打乱：先取出焦点图，其余 Fisher-Yates 随机排序
+    var set = curSet.slice();
+    var fi = -1;
+    for(var s=0;s<set.length;s++){ if(set[s].featured){ fi=s; break; } }
+    var featured = fi>-1 ? set.splice(fi,1)[0] : null;
+    for(var s=set.length-1;s>0;s--){
+      var j=Math.floor(Math.random()*(s+1));
+      var t=set[s]; set[s]=set[j]; set[j]=t;
+    }
+    var renderSet = function(list){
+      curSet = list;
+      lbMasonry.innerHTML = masonryHTML(list);
+    };
+    if(featured){
+      var cols = parseInt(getComputedStyle(lbMasonry).columnCount)||2;
+      var fname = featured.src.split('/').pop();
+      var insertPos = function(p){
+        var s2 = set.slice();
+        s2.splice(Math.max(0,Math.min(p,set.length)),0,featured);
+        return s2;
+      };
+      if(cols<3){ renderSet(insertPos(Math.min(1,set.length))); }  // 窄屏两列：靠前显示
+      else{
+        /* 中心靠上：先按列数估计插入位，待图片加载后实测焦点图位置，
+           不满足"水平居中 + 垂直靠上"则逐步校正插入位置（最多 10 次） */
+        var pos = Math.min(Math.ceil((set.length+1)/cols)-1, set.length);
+        var tries = 0;
+        renderSet(insertPos(pos));
+        var best = {pos:pos, score:Infinity};
+        var waitImgs = function(){
+          var imgs = [].slice.call(lbMasonry.querySelectorAll('img'));
+          return Promise.all(imgs.map(function(im){
+            return im.complete ? Promise.resolve() :
+              new Promise(function(res){ im.addEventListener('load', res, {once:true}); im.addEventListener('error', res, {once:true}); });
+          })).then(function(){ return new Promise(function(r){ requestAnimationFrame(function(){ r(); }); }); });
+        };
+        var adjust = function(){
+          if(!lb.classList.contains('show') || lbMode!=='masonry') return;  // 灯箱已关闭则停止
+          var fim = lbMasonry.querySelector('img[src$="/'+fname+'"]');
+          if(!fim) return;
+          var fr = fim.getBoundingClientRect(), mr = lbMasonry.getBoundingClientRect();
+          var cx = ((fr.left+fr.width/2)-mr.left)/mr.width;           // 水平位置（0~1）
+          var ratio = (fr.top-mr.top)/Math.max(1,mr.height);           // 垂直位置（0~1）
+          var ok = (cx>=0.3 && cx<=0.7 && ratio<0.3);
+          var score = Math.max(0,0.3-cx)+Math.max(0,cx-0.7)+ratio;     // 越小越接近目标
+          if(score < best.score){ best = {pos:pos, score:score}; }
+          if(ok) return;
+          if(tries>=10){                                               // 达到上限：回退到历史最优位置
+            if(best.pos!==pos) renderSet(insertPos(best.pos));
+            return;
+          }
+          tries++;
+          if(cx<0.3) pos+=1;         // 偏左：插到更靠后的位置（推入靠右的列）
+          else pos-=1;               // 偏右或偏低：插到更靠前的位置（上移/左移）
+          renderSet(insertPos(pos));
+          waitImgs().then(adjust);
+        };
+        waitImgs().then(adjust);
+      }
+    } else { renderSet(set); }
+    lbMasonry.classList.add('on');
+    resetZoom();
+    document.querySelector('.lb-figure').classList.remove('lb-center-mode');   // 瀑布流顶部 0
+    document.getElementById('lbPrev').style.display = 'none';
+    document.getElementById('lbNext').style.display = 'none';
+    lbCount.style.display = 'none';
+    lbZoombar.style.display = 'none';
+    lbDisclaimer.style.display = 'none';   // 瀑布流展示无需右下角文字提示
+    lbBack.style.display = 'none';
+    lb.scrollTop = 0;
+  }
+  /* 从瀑布流进入单张大图（可缩放，无上/下张切换），返回按钮回到瀑布流 */
+  function showSingle(i){
+    lbMode = 'single';
+    lbMasonryNav = true;
+    lbZoombar.style.display = 'flex';
+    lbCount.style.display = '';
+    lbDisclaimer.style.display = lbDisclaimerOn ? '' : 'none';  // 随手拍灯箱不显示提示，仅作品集显示
+    render(i);
+    lbBack.style.display = 'flex';
+  }
+  function closeLB(){
+    lb.classList.remove('show');
+    document.body.classList.remove('lb-open');
+    lbVideo.pause();
+    lbVideo.removeAttribute('src');
+    lbVideo.load();
+    lbMasonry.classList.remove('on');
+    lbMasonry.innerHTML = '';
+    lbMode = 'single'; lbMasonryNav = false;
+    lbCount.style.display = '';
+    lbZoombar.style.display = 'flex';
+    lbDisclaimer.style.display = lbDisclaimerOn ? '' : 'none';
+    lbBack.style.display = 'none';
+    setTimeout(function(){lbImg.src='';},250);
+  }
+
+  // 随手拍入口：每个模块打单独相册
+  document.querySelectorAll('.life-item').forEach(function(el){
+    var key = el.getAttribute('data-album');
+    var album = LIFE_ALBUMS[key];
+    if(!album) return;
+    var set = album.photos.map(function(p){
+      return {src:p.src, title:album.title, sub:p.caption||'', featured:!!p.featured};
+    });
+    var open = function(){
+      lbDisclaimerOn = false;
+      openSet(set, 0, album.masonry ? 'masonry' : undefined);
+    };
+    el.addEventListener('click', open);
+    el.addEventListener('keydown', function(e){
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}
+    });
+  });
+
+  /* 瀑布流内点击单张 → 大图查看；返回按钮 → 回到瀑布流 */
+  lbMasonry.addEventListener('click', function(e){
+    var img = e.target.closest('img');
+    if(!img) return;
+    e.stopPropagation();
+    showSingle(parseInt(img.getAttribute('data-i'),10));
+  });
+  lbBack.addEventListener('click', function(e){ e.stopPropagation(); showMasonry(); });
+
+  document.getElementById('lbPrev').addEventListener('click', function(e){e.stopPropagation();render(current-1);});
+  document.getElementById('lbNext').addEventListener('click', function(e){e.stopPropagation();render(current+1);});
+  // 点击图片外的空白区域：来自瀑布流的单图返回相册，其余关闭灯箱
+  function backOrClose(){ if(lbMode==='single' && lbMasonryNav){ showMasonry(); } else closeLB(); }
+  lb.addEventListener('click', function(e){
+    var t = e.target;
+    // 图片本身、视频、控制按钮、工具条、标题文字：不触发关闭
+    if(t===lbImg || t===lbVideo || t.closest('#lbMasonry') || t.closest('.lb-nav') ||
+       t.closest('.lb-zoombar') || t.closest('.lb-back') || t.closest('.lb-cap') ||
+       t.closest('.lb-disclaimer') || t.closest('.lb-count')) return;
+    backOrClose();
+  });
+  document.addEventListener('keydown', function(e){
+    if(!lb.classList.contains('show')) return;
+    if(e.key==='Escape'){
+      if(lbMode==='single' && lbMasonryNav){ showMasonry(); }  // 单张大图 → 返回瀑布流
+      else closeLB();
+    }
+    else if(e.key==='ArrowLeft' && !lbMasonryNav) render(current-1);
+    else if(e.key==='ArrowRight' && !lbMasonryNav) render(current+1);
+  });
+})();
+</script>
+
+
+</body></html>
