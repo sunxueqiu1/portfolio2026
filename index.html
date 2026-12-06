@@ -29,7 +29,8 @@
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-  img{display:block;max-width:100%}
+  img{display:block;max-width:100%;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+  video{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
   a{text-decoration:none;color:inherit}
   button{font-family:inherit;cursor:pointer;border:none;background:none}
   .container{max-width:var(--maxw);margin:0 auto;padding:0 24px}
@@ -324,10 +325,10 @@
     .lb-nav{width:40px;height:40px}
     .lb-ic{width:17px;height:17px}
     .lb-prev{left:8px}.lb-next{right:8px}
-    .lb-figure{padding:0 0 32px}
-    .lb-figure.lb-video-mode{min-height:0;justify-content:flex-start;padding:0 0 32px;position:static}
+    .lb-figure{padding:0;min-height:100dvh;justify-content:center}
+    .lb-figure.lb-video-mode{min-height:100dvh;justify-content:center;padding:0;position:static}
     .lb-figure.lb-video-mode .lb-cap{position:static;transform:none;bottom:auto}
-    .lb-figure.lb-center-mode{min-height:0;justify-content:flex-start;padding:0 0 32px}
+    .lb-figure.lb-center-mode{min-height:100dvh;justify-content:center;padding:0}
     /* 移动端：随手拍与作品集单图均响应式铺满屏宽等比显示 */
     #lbImg{height:auto;width:100%;max-width:100%}
     .lb-figure video{height:auto;width:100%;max-width:100%}
@@ -897,6 +898,9 @@
   var lbPct = document.getElementById('lbPct');
   var lbDisclaimer = document.querySelector('.lb-disclaimer');
   var lbDisclaimerOn = false; // 右下角提示仅在【平面设计】【界面设计】模块灯箱显示
+  var isTouch = window.matchMedia('(hover:none)').matches || ('ontouchstart' in window && navigator.maxTouchPoints > 0);
+  var suppressClick = false;  // 触摸手势后抑制随之而来的 click，避免误触
+  var touchState = null;      // 当前触摸手势状态
 
   /* 灯箱缩放：连续比例缩放，百分比真实可控
      - lbDefW：默认渲染宽度（作品集桌面1360/移动端响应式；随手拍等比）
@@ -909,8 +913,10 @@
     var nw = lbImg.naturalWidth || 1, nh = lbImg.naturalHeight || 1;
     var fitW = Math.min(lbDefW, lb.clientWidth, nw * (lb.clientHeight - 12) / nh);
     lbMinScale = Math.min(1, fitW / Math.max(1, lbDefW));
-    // 放大上限 = 满屏视口宽度（不超过视口，无需 2 倍）
-    lbMaxScale = Math.max(1, lb.clientWidth / Math.max(1, lbDefW));
+    // 放大上限：桌面=满屏视口宽度；触屏=原图尺寸（支持双指放大看细节）
+    lbMaxScale = isTouch
+      ? Math.max(1, nw / Math.max(1, lbDefW))   // 触屏可放大到 100%（原图 1:1）
+      : Math.max(1, lb.clientWidth / Math.max(1, lbDefW));
   }
   function targetWidth(){ return lbDefW * lbScale; }
   function updatePct(){
@@ -963,8 +969,9 @@
   }
   function zoomStep(dir, center, instant){ setScale(dir > 0 ? lbScale * ZOOM_STEP : lbScale / ZOOM_STEP, center, instant); }
   lbImg.addEventListener('click', function(){
-    if(lbScale > 1.001) setScale(1, true);   // 点图片：放大态 → 还原默认
-    else zoomStep(1, true);                   // 默认态 → 放大一档
+    if(isTouch) return;                       // 触屏：单击由 touch 手势处理（关闭/返回），不做缩放
+    if(lbScale > 1.001) setScale(1, true);   // 桌面点图片：放大态 → 还原默认
+    else zoomStep(1, true);                   // 桌面点图片：默认态 → 放大一档
   });
   document.getElementById('lbFit').addEventListener('click', function(e){ e.stopPropagation(); setScale(lbMinScale, true); });
   document.getElementById('lbZoomIn').addEventListener('click', function(e){ e.stopPropagation(); zoomStep(1, true); });
@@ -1001,19 +1008,97 @@
     zoomStep(dir, true, true);
   }, { passive: false });
 
+  /* ---------- 移动端触摸手势：左右滑动切换 / 双指对角缩放 / 单击关闭或返回 ---------- */
+  function twoFingerDist(e){
+    var a=e.touches[0], b=e.touches[1];
+    var dx=a.clientX-b.clientX, dy=a.clientY-b.clientY;
+    return Math.sqrt(dx*dx+dy*dy);
+  }
+  if(isTouch){
+    lb.addEventListener('touchstart', function(e){
+      if(lbMode==='masonry') return;   // 瀑布流交给原生滚动
+      if(e.touches.length===2){
+        // 双指：记录初始距离与当前缩放，进入缩放手势
+        touchState = { pinch:true, d0:twoFingerDist(e), s0:lbScale };
+      } else if(e.touches.length===1){
+        var t=e.touches[0];
+        touchState = { pinch:false, x0:t.clientX, y0:t.clientY, t0:Date.now(), moved:false };
+      }
+    }, {passive:true});
+    lb.addEventListener('touchmove', function(e){
+      if(!touchState || lbMode==='masonry') return;
+      if(touchState.pinch){
+        if(e.touches.length===2){
+          e.preventDefault();  // 阻止页面缩放/滚动
+          if(lbImg.style.display!=='none' && lbImg.naturalWidth){
+            var d=twoFingerDist(e);
+            setScale(touchState.s0 * d / Math.max(1,touchState.d0), false, true);
+          }
+        }
+      } else if(e.touches.length===1){
+        var t=e.touches[0];
+        var dx=t.clientX-touchState.x0, dy=t.clientY-touchState.y0;
+        if(Math.abs(dx)>10 || Math.abs(dy)>10) touchState.moved=true;
+      }
+    }, {passive:false});
+    lb.addEventListener('touchend', function(e){
+      if(!touchState) return;
+      var st=touchState;
+      touchState=null;
+      if(st.pinch){ suppressClick=true; return; }  // 双指结束，抑制 click
+      if(e.changedTouches.length!==1) return;
+      var t=e.changedTouches[0];
+      var dx=t.clientX-st.x0, dy=t.clientY-st.y0;
+      var dt=Date.now()-st.t0;
+      // 左右滑动切换（阈值 50px，且横向为主）
+      if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.2){
+        e.preventDefault();
+        suppressClick=true;
+        var navShown = !lbMasonryNav && curSet.length>1;
+        if(navShown) render(current + (dx<0?1:-1));   // 左滑下一张，右滑上一张
+        else if(dx>0) backOrClose();                   // 无切换项时右滑返回
+        return;
+      }
+      // 单击：关闭 / 返回上一层（排除控件区域与长按时长）
+      if(!st.moved && dt<400){
+        var el=e.target;
+        if(el.closest('.lb-nav')||el.closest('.lb-zoombar')||el.closest('.lb-back')||
+           el.closest('.lb-cap')||el.closest('.lb-disclaimer')||el.closest('.lb-count')||
+           el.closest('#lbMasonry')) return;  // 控件交给自身 click
+        e.preventDefault();
+        suppressClick=true;
+        backOrClose();
+      }
+    }, {passive:false});
+  }
+
   // 防下载：禁右键（视频上）
   if(lbVideo) lbVideo.addEventListener('contextmenu', function(e){ e.preventDefault(); });
 
-  /* ---------- 素材保护：图片/视频禁止右键、拖拽、长按保存（页面级） ---------- */
-  ['contextmenu','dragstart'].forEach(function(ev){
+  /* ---------- 素材保护：图片/视频禁止右键、拖拽、长按保存、复制（页面级） ---------- */
+  function isMedia(t){ return t && (t.tagName==='IMG' || t.tagName==='VIDEO' || (t.parentElement && t.parentElement.tagName==='PICTURE')); }
+  ['contextmenu','dragstart','copy','cut','selectstart'].forEach(function(ev){
     document.addEventListener(ev, function(e){
-      var t = e.target;
-      if(t && (t.tagName==='IMG' || t.tagName==='VIDEO' || (t.parentElement && t.parentElement.tagName==='PICTURE'))) e.preventDefault();
+      if(isMedia(e.target)) e.preventDefault();
     });
   });
-  document.addEventListener('keydown', function(e){
-    if((e.ctrlKey || e.metaKey) && (e.key==='s' || e.key==='S')) e.preventDefault();  // 屏蔽 Ctrl/Cmd+S
+  // iOS Safari 长按图片弹出保存菜单：touchstart 计时阻止默认
+  var pressTimer = null;
+  document.addEventListener('touchstart', function(e){
+    if(!isMedia(e.target)) return;
+    pressTimer = setTimeout(function(){ e.preventDefault(); }, 500);
+  }, {passive:true});
+  ['touchend','touchmove','touchcancel'].forEach(function(ev){
+    document.addEventListener(ev, function(){ if(pressTimer){ clearTimeout(pressTimer); pressTimer=null; } }, {passive:true});
   });
+  document.addEventListener('keydown', function(e){
+    if((e.ctrlKey || e.metaKey) && (e.key==='s' || e.key==='S' || e.key==='c' || e.key==='C' || e.key==='x' || e.key==='X')){
+      var ae=document.activeElement;
+      if(isMedia(ae) || !window.getSelection().toString()) e.preventDefault();  // 屏蔽 Ctrl/Cmd+S/C/X
+    }
+  });
+  // 所有图片设不可拖动
+  document.querySelectorAll('img').forEach(function(im){ im.draggable=false; });
 
   // 自动生成模块上显示的照片张数
   Object.keys(LIFE_ALBUMS).forEach(function(key){
@@ -1089,7 +1174,7 @@
      （多列宽屏：水平居中且位于上部；窄屏两列：靠前显示）。 */
   function masonryHTML(set){
     return set.map(function(d, idx){
-      return '<img src="'+d.src+'" alt="'+(d.sub||'照片')+'" loading="lazy" data-i="'+idx+'">';
+      return '<img src="'+d.src+'" alt="'+(d.sub||'照片')+'" loading="lazy" draggable="false" data-i="'+idx+'">';
     }).join('');
   }
   function showMasonry(){
@@ -1227,6 +1312,7 @@
   // 点击图片外的空白区域：来自瀑布流的单图返回相册，其余关闭灯箱
   function backOrClose(){ if(lbMode==='single' && lbMasonryNav){ showMasonry(); } else closeLB(); }
   lb.addEventListener('click', function(e){
+    if(suppressClick){ suppressClick=false; return; }  // 触摸手势已处理，忽略合成 click
     var t = e.target;
     // 图片本身、视频、控制按钮、工具条、标题文字：不触发关闭
     if(t===lbImg || t===lbVideo || t.closest('#lbMasonry') || t.closest('.lb-nav') ||
