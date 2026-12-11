@@ -9,14 +9,21 @@
 ├── index.html          # 网站主页（所有样式与脚本内联，无外部依赖）
 ├── 404.html            # 自定义 404 页面
 ├── .nojekyll           # 禁用 Jekyll，确保静态资源正常访问
-└── assets/             # 图片素材
-    ├── portfolio-*.jpg # 作品大图（灯箱查看）
-    ├── thumb-*.jpg     # 作品缩略图（在 thumbs/ 目录）
+└── assets/             # 图片与视频素材
+    ├── portfolio-*.webp       # 作品大图（灯箱查看）
+    ├── chapter-*.webp         # 六大作品分类封面
     ├── hero-character.webp    # 首屏人物形象
-    └── ending-character.webp  # 结尾人物形象
+    ├── ending-character.webp  # 结尾人物形象
+    ├── icons/                 # 软件图标（svg / webp）
+    ├── thumbs/                # 随手拍相册入口缩略图
+    ├── life/                  # 随手拍相册照片
+    ├── crafts/                # 手作时光照片
+    └── videos/                # 作品演示视频（mp4 + 封面 webp）
 ```
 
 > 所有图片均使用**相对路径**引用，因此无论仓库名称是什么，页面都能正确加载资源。
+>
+> 页面板块：首页 → 关于我 → **工作经验（标签切换式，含 10 个在职项目）** → 精选项目 → 随手拍 → 联系我。
 
 ## 🚀 部署到 GitHub Pages（三种方式）
 
@@ -70,7 +77,8 @@ git push -u origin main
 
 ## ✏️ 修改内容
 
-- **个人信息 / 文案**：用编辑器打开 `index.html`，搜索并修改对应文字（如姓名、简介、邮箱 `hello@example.com` 等）。
+- **个人信息 / 文案**：用编辑器打开 `index.html`，搜索并修改对应文字（如姓名、简介、邮箱 `sunxueqiu@163.com` 等）。
+- **工作经验**：在 `index.html` 中搜索 `<!-- 工作经验 -->`，可修改三家公司的经历、职责，以及江苏迈隆标签下的 10 个代表项目卡片。
 - **更换作品图片**：替换 `assets/` 下的图片，保持文件名一致即可；或修改 `index.html` 中对应的 `src` / `data-full` 路径。
 - **配色主题**：修改 `index.html` 顶部 `:root` 中的 CSS 变量（如 `--primary`、`--accent`）。
 
