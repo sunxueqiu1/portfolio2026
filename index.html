@@ -767,18 +767,28 @@
 
 
 <script>
-/* ---------- 图片加载失败降级：WebP→JPEG，再失败则重试（移动端弱网/兼容性兜底） ---------- */
+/* ---------- 图片加载失败降级：WebP→透明PNG/JPEG，再失败则重试（移动端弱网/兼容性兜底） ---------- */
   (function(){
+    var transparentFallbacks = {
+      'assets/hero-character.webp': 'assets/hero-character.png',
+      'assets/ending-character.webp': 'assets/ending-character.png',
+      'assets/icons/cd-word.webp': 'assets/icons/cd-word.png'
+    };
+    function fallbackSrc(src){
+      var base = (src || '').split('?')[0];
+      if(transparentFallbacks[base]) return transparentFallbacks[base];
+      return src.replace(/\.webp(\?|$)/i, '.jpg$1');
+    }
     function handleImg(img){
       if(!img || img.dataset.imgFallback) return;
       var src = img.getAttribute('src') || '';
       if(!src || !/\.(webp|jpg|jpeg|png)(\?|$)/i.test(src)) return;
       img.dataset.imgFallback = '1';
       if(/\.webp(\?|$)/i.test(src)){
-        // WebP 失败 → 切 JPEG（体积更小、兼容性更广）
-        img.src = src.replace(/\.webp(\?|$)/i, '.jpg$1');
+        // WebP 失败 → 透明图切 PNG（保留透明背景），其余切 JPEG
+        img.src = fallbackSrc(src);
       } else {
-        // JPEG 仍失败 → 加随机参数重试一次，绕开偶发网络抖动/缓存节点
+        // JPEG/PNG 仍失败 → 加随机参数重试一次，绕开偶发网络抖动/缓存节点
         img.src = src + (src.indexOf('?')>-1 ? '&' : '?') + 'retry=' + Date.now();
       }
     }
@@ -787,7 +797,7 @@
       var p = video.getAttribute('poster') || '';
       if(!p || video.dataset.posterFallback || !/\.webp(\?|$)/i.test(p)) return;
       video.dataset.posterFallback = '1';
-      video.poster = p.replace(/\.webp(\?|$)/i, '.jpg$1');
+      video.poster = fallbackSrc(p);
     }
     // error 不冒泡，用捕获阶段统一监听（含 JS 动态创建的图片）
     document.addEventListener('error', function(e){
